@@ -225,12 +225,34 @@ button {
 }
 
 .dispatch-pulse {
+  position: relative;
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: var(--accent-magenta);
   box-shadow: 0 0 0 3px rgba(176, 48, 112, 0.14);
   flex-shrink: 0;
+}
+
+.dispatch-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent-magenta);
+  animation: dispatchPulsePing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes dispatchPulsePing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70%, 100% {
+    transform: scale(3.1);
+    opacity: 0;
+  }
 }
 
 .dispatch-kicker {
@@ -1498,7 +1520,8 @@ button {
   .order-card--montures,
   .order-card--instruments,
   .floating-dock,
-  .legal-footer {
+  .legal-footer,
+  .dispatch-pulse::after {
     animation: none !important;
   }
 }
