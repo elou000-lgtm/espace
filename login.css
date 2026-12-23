@@ -1,0 +1,826 @@
+/* ==========================================================================
+   e-SPACE by Ophtalmic · Page de Connexion (Split-Screen 50 / 50)
+   ========================================================================== */
+
+:root {
+  --panel-bg: #F2F5F8;
+  --card-bg: #FFFFFF;
+  --ink-black: #0E131B;
+  --ink-dark: #1E242B;
+  --ink-soft: #5A6577;
+  --ink-muted: #8490A2;
+
+  /* Brand Accent (écho du dégradé e-SPACE bleu/cobalt) */
+  --brand-blue: #165DFC;
+  --brand-blue-hover: #0E4EE0;
+  --brand-cyan: #24A9E1;
+  --brand-violet: #6D4AF6;
+
+  --border-input: rgba(15, 23, 42, 0.12);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 6px rgba(15, 23, 42, 0.035),
+    0 22px 48px -18px rgba(15, 23, 42, 0.10);
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink-dark);
+  background: var(--panel-bg);
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input, a {
+  font-family: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(22, 93, 252, 0.55);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   LAYOUT SPLIT-SCREEN 50 / 50 (Desktop 100vh)
+   ========================================================================== */
+.login-split {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   MOITIÉ GAUCHE : VISUEL OPTIQUE ÉDITORIAL
+   ========================================================================== */
+.login-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #10151F;
+  overflow: hidden;
+}
+
+.login-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.login-visual-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(10, 15, 26, 0.28) 0%,
+      rgba(10, 15, 26, 0.04) 36%,
+      rgba(10, 15, 26, 0.22) 64%,
+      rgba(10, 15, 26, 0.84) 100%);
+}
+
+.login-visual-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4vh, 46px) clamp(28px, 3.6vw, 52px);
+  color: #FFFFFF;
+}
+
+.visual-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.visual-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+}
+
+.visual-copy {
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.visual-headline {
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  text-wrap: balance;
+}
+
+.visual-sub {
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 400;
+}
+
+.visual-pillars {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.pillar-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* ==========================================================================
+   MOITIÉ DROITE : LOGO + CARTE CONNEXION + FOOTER
+   ========================================================================== */
+.login-panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vh, 44px) clamp(24px, 4vw, 56px);
+  background:
+    radial-gradient(560px 420px at 85% 10%, rgba(36, 169, 225, 0.06), transparent 65%),
+    radial-gradient(520px 380px at 15% 90%, rgba(109, 74, 246, 0.055), transparent 65%),
+    var(--panel-bg);
+  overflow-y: auto;
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+/* Logo officiel e-SPACE BY OPHTALMIC */
+.login-brand {
+  display: flex;
+  justify-content: center;
+}
+
+.brand-logo {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* Carte de connexion pure white */
+.login-card {
+  width: 100%;
+  padding: 34px 32px 30px;
+  background: var(--card-bg);
+  border-radius: 26px;
+  border: 1px solid rgba(15, 23, 42, 0.055);
+  box-shadow: var(--shadow-card);
+}
+
+.login-card-head {
+  margin-bottom: 24px;
+}
+
+.login-card-title {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink-black);
+  margin-bottom: 4px;
+}
+
+.login-card-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--ink-muted);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.field-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px 0 42px;
+  border-radius: 13px;
+  border: 1px solid var(--border-input);
+  background: #FCFDFE;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-black);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.field-input--pwd {
+  padding-right: 44px;
+}
+
+.field-input::placeholder {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+.field-input:hover {
+  border-color: rgba(15, 23, 42, 0.22);
+}
+
+.field-input:focus {
+  background: #FFFFFF;
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3.5px rgba(22, 93, 252, 0.12);
+}
+
+.input-wrap:focus-within .input-icon {
+  color: var(--brand-blue);
+}
+
+.pwd-toggle {
+  position: absolute;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-muted);
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.pwd-toggle:hover {
+  color: var(--ink-dark);
+  background: #F1F4F9;
+}
+
+.form-error {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #C82333;
+  background: #FFF2F4;
+  border: 1px solid rgba(200, 35, 51, 0.18);
+  padding: 9px 12px;
+  border-radius: 11px;
+}
+
+/* Options : Se souvenir de moi + Mot de passe oublié */
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: -2px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-dark);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.checkbox-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(15, 23, 42, 0.22);
+  background: #FFFFFF;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.checkbox-input:checked + .checkbox-box {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #FFFFFF;
+}
+
+.checkbox-input:focus-visible + .checkbox-box {
+  outline: 2px solid rgba(22, 93, 252, 0.5);
+  outline-offset: 2px;
+}
+
+.forgot-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brand-blue);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.forgot-link:hover {
+  color: var(--brand-blue-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Bouton Principal "Je me connecte →" (Pilule architecturale e-SPACE) */
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+  margin-top: 6px;
+  width: 100%;
+  height: 52px;
+  padding: 0 52px;
+  border-radius: 999px;
+  background: linear-gradient(115deg, #101828 0%, #172554 55%, #232056 100%);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 28px -10px rgba(15, 23, 42, 0.45),
+    0 4px 12px -4px rgba(36, 169, 225, 0.18);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+}
+
+/* Reflet lumineux optique au survol */
+.submit-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(125, 211, 252, 0.14) 48%,
+    rgba(255, 255, 255, 0.18) 52%,
+    transparent 80%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.65s var(--ease-out);
+  pointer-events: none;
+}
+
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  border-color: rgba(125, 211, 252, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 34px -10px rgba(15, 23, 42, 0.52),
+    0 6px 18px -4px rgba(36, 169, 225, 0.28);
+}
+
+.submit-btn:hover:not(:disabled)::before {
+  transform: translateX(110%);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.submit-btn:disabled {
+  opacity: 0.82;
+  cursor: wait;
+}
+
+.submit-label {
+  position: relative;
+  z-index: 1;
+}
+
+.submit-arrow-badge {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  transition: background-color 0.25s var(--ease-out), border-color 0.25s, transform 0.25s var(--ease-out);
+}
+
+.submit-btn:hover:not(:disabled) .submit-arrow-badge {
+  background: linear-gradient(135deg, rgba(36, 169, 225, 0.42), rgba(109, 74, 246, 0.42));
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.submit-arrow {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.submit-btn:hover:not(:disabled) .submit-arrow {
+  transform: translateX(2px);
+}
+
+.btn-spinner {
+  display: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.30);
+  border-top-color: #FFFFFF;
+  animation: spinRing 0.75s linear infinite;
+}
+
+.submit-btn.is-loading .btn-spinner {
+  display: inline-block;
+}
+
+.submit-btn.is-loading .submit-arrow-badge {
+  opacity: 0;
+  transform: translateY(-50%) scale(0.8);
+}
+
+/* ==========================================================================
+   VOILE LOADER OPTIQUE ÉLÉGANT
+   ========================================================================== */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  background: rgba(242, 245, 248, 0.84);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  opacity: 0;
+  transition: opacity 0.32s var(--ease-out);
+}
+
+.loader-overlay[hidden] {
+  display: none;
+}
+
+.loader-overlay.is-visible {
+  opacity: 1;
+}
+
+.loader-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: translateY(8px) scale(0.98);
+  transition: transform 0.38s var(--ease-out);
+}
+
+.loader-overlay.is-visible .loader-card {
+  transform: translateY(0) scale(1);
+}
+
+.optical-loader {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  display: grid;
+  place-items: center;
+}
+
+.optical-ring {
+  width: 116px;
+  height: 116px;
+  animation: spinRing 1.05s cubic-bezier(0.55, 0.15, 0.45, 0.85) infinite;
+}
+
+.optical-core {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-cyan), var(--brand-violet));
+  animation: pulseCore 1.4s ease-in-out infinite;
+}
+
+.loader-logo {
+  height: 58px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.loader-status {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: -0.005em;
+}
+
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseCore {
+  0%, 100% { transform: scale(0.88); opacity: 0.72; }
+  50%      { transform: scale(1.18); opacity: 1; }
+}
+
+/* Lien création de compte */
+.signup-row {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.signup-link {
+  font-weight: 700;
+  color: var(--ink-black);
+  text-decoration: none;
+  margin-left: 3px;
+  transition: color 0.2s;
+}
+
+.signup-link:hover {
+  color: var(--brand-blue);
+}
+
+/* Pied de page légal */
+.login-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.login-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-footer-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.login-footer-links a:hover {
+  color: var(--ink-black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.login-copyright {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  right: 22px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: var(--ink-dark);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.35);
+}
+
+.toast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38BDF8;
+}
+
+/* ==========================================================================
+   RESPONSIVE : TABLETTE & MOBILE
+   ========================================================================== */
+@media (max-width: 980px) {
+  .login-split {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .login-visual {
+    height: 320px;
+  }
+
+  .visual-sub,
+  .visual-pillars {
+    display: none;
+  }
+
+  .login-panel {
+    padding: 28px 18px calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .login-card {
+    padding: 26px 22px 24px;
+  }
+}
+
+/* ==========================================================================
+   EFFETS D'ENTRÉE (Chorégraphie fluide GPU + respect prefers-reduced-motion)
+   ========================================================================== */
+@keyframes loginHeroReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes loginRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginCardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.login-hero-img {
+  animation: loginHeroReveal 0.95s var(--ease-out) backwards;
+}
+
+.login-brand {
+  animation: loginRiseIn 0.65s var(--ease-out) 0.06s backwards;
+}
+
+.login-card {
+  animation: loginCardReveal 0.72s var(--ease-out) 0.14s backwards;
+}
+
+.login-card-head {
+  animation: loginRiseIn 0.55s var(--ease-out) 0.22s backwards;
+}
+
+.login-form .field:nth-of-type(1) {
+  animation: loginRiseIn 0.55s var(--ease-out) 0.28s backwards;
+}
+
+.login-form .field:nth-of-type(2) {
+  animation: loginRiseIn 0.55s var(--ease-out) 0.34s backwards;
+}
+
+.form-options {
+  animation: loginRiseIn 0.55s var(--ease-out) 0.40s backwards;
+}
+
+.submit-btn {
+  animation: loginRiseIn 0.58s var(--ease-out) 0.45s backwards;
+}
+
+.signup-row {
+  animation: loginRiseIn 0.55s var(--ease-out) 0.52s backwards;
+}
+
+.login-footer {
+  animation: loginRiseIn 0.55s var(--ease-out) 0.58s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-hero-img,
+  .login-brand,
+  .login-card,
+  .login-card-head,
+  .login-form .field,
+  .form-options,
+  .submit-btn,
+  .signup-row,
+  .login-footer {
+    animation: none !important;
+  }
+}

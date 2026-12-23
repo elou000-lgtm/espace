@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F2F5F8" />
+  <title>OPHTALMIC · Portail Opticiens B2B</title>
+  <meta name="description" content="Portail professionnel B2B pour opticiens : commandes de lentilles, solutions, verres optiques, montures et instruments d'atelier." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div class="split-portal">
+    <!-- ====================================================================
+         COLONNE GAUCHE (~42%) : CARROUSEL 2 SLIDES OFFICIELLES
+         ==================================================================== -->
+    <section class="hero-column" aria-label="Campagnes et actualités optiques">
+      <div class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="Campagnes Ophtalmic">
+        <!-- SLIDE 1 : OPHTALMIC CLEARPLUS -->
+        <figure class="hero-slide is-active" data-slide="0" aria-hidden="false">
+          <img
+            src="assets/slides/slide-clearplus.jpg?v=2"
+            alt="Ophtalmic ClearPlus — Offre Spéciale de Lancement -15 % et -20 %"
+            class="slide-img"
+            width="1200"
+            height="1600"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </figure>
+
+        <!-- SLIDE 2 : MOVITRA MILANO -->
+        <figure class="hero-slide" data-slide="1" aria-hidden="true">
+          <img
+            src="assets/slides/slide-movitra-official.jpg?v=6"
+            alt="Movitra Milano — Distributeur Exclusif France Ophtalmic Compagnie"
+            class="slide-img"
+            width="1200"
+            height="1600"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+
+        <!-- Contrôles du Carrousel -->
+        <div class="slider-controls">
+          <div class="slider-arrows">
+            <button type="button" class="slider-arrow-btn" id="prevSlideBtn" aria-label="Slide précédente">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="slider-arrow-btn" id="nextSlideBtn" aria-label="Slide suivante">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         COLONNE DROITE (~58%) : BARRE COMPTE + GRILLE 2x2 + DOCK + FOOTER
+         ==================================================================== -->
+    <main class="dashboard-column" id="main" aria-label="Tableau de bord de commandes">
+      <h1 class="sr-only">Portail professionnel Ophtalmic — Commandes et services opticiens</h1>
+
+      <!-- Barre supérieure : Notification unique (gauche) + Capsule compte (droite) -->
+      <header class="session-bar">
+        <!-- Fil éditorial sobre : 1 seule notification déroulable au clic -->
+        <div class="dispatch-wrap" id="dispatchWrap">
+          <button
+            type="button"
+            class="dispatch-trigger"
+            id="dispatchTrigger"
+            aria-expanded="false"
+            aria-controls="dispatchPopover"
+          >
+            <span class="dispatch-body">
+              <span class="dispatch-meta">
+                <span class="dispatch-pulse" aria-hidden="true"></span>
+                <span class="dispatch-kicker">INFO CLIENTS · 23 DÉC.</span>
+              </span>
+              <span class="dispatch-headline-row">
+                <span class="dispatch-headline">Expéditions du 24/12 maintenues jusqu'à 16h</span>
+                <svg class="dispatch-arrow" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+
+          <!-- Popover flottant déroulant le message complet (3 phrases) -->
+          <div class="dispatch-popover" id="dispatchPopover" role="region" aria-label="Message d'information" hidden>
+            <div class="popover-head">
+              <span class="popover-cat">Information clients</span>
+              <span class="popover-date">23 déc. 2026</span>
+            </div>
+            <p class="popover-msg-title">Expéditions du 24 décembre maintenues jusqu'à 16h</p>
+            <p class="popover-msg-full">
+              L'ensemble de nos équipes logistiques reste mobilisé pour les fêtes : toute commande de lentilles, verres ou montures validée avant 16h00 le mardi 24 décembre sera expédiée le jour même. Les livraisons reprendront normalement dès le jeudi 26 décembre au matin. Notre service client opticiens demeure joignable au 01&nbsp;49&nbsp;90&nbsp;36&nbsp;00 pour tout suivi urgent.
+            </p>
+          </div>
+        </div>
+
+        <!-- Identité magasin éditoriale (sans pilule lourde, menu custom au clic) -->
+        <div class="session-controls">
+          <div class="account-wrap" id="accountWrap">
+            <button
+              type="button"
+              class="account-trigger"
+              id="accountTrigger"
+              aria-expanded="false"
+              aria-controls="accountMenu"
+              aria-label="Changer de magasin connecté"
+            >
+              <span class="account-info">
+                <span class="account-meta">
+                  <span class="account-online-dot" aria-hidden="true"></span>
+                  <span class="account-code" id="accountCode">N° 0147636969</span>
+                </span>
+                <span class="account-name-row">
+                  <span class="account-name" id="accountName">WAGRAM CONTACT LUZ</span>
+                  <svg class="account-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </span>
+              </span>
+            </button>
+
+            <!-- Menu flottant sur mesure pour changer de magasin -->
+            <div class="account-menu" id="accountMenu" role="listbox" aria-label="Magasins disponibles" hidden>
+              <div class="account-menu-head">Point de vente actif</div>
+              <button type="button" class="account-option is-selected" role="option" aria-selected="true" data-code="0147636969" data-name="WAGRAM CONTACT LUZ" data-initials="WC">
+                <span class="account-opt-main">
+                  <span class="account-opt-name">WAGRAM CONTACT LUZ</span>
+                  <span class="account-opt-code">0147636969</span>
+                </span>
+                <svg class="account-opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="account-option" role="option" aria-selected="false" data-code="0142651840" data-name="OPTIQUE SAINT-HONORÉ" data-initials="SH">
+                <span class="account-opt-main">
+                  <span class="account-opt-name">OPTIQUE SAINT-HONORÉ</span>
+                  <span class="account-opt-code">0142651840</span>
+                </span>
+                <svg class="account-opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <button type="button" class="account-option" role="option" aria-selected="false" data-code="0145482210" data-name="MONCEAU VISION PLUS" data-initials="MV">
+                <span class="account-opt-main">
+                  <span class="account-opt-name">MONCEAU VISION PLUS</span>
+                  <span class="account-opt-code">0145482210</span>
+                </span>
+                <svg class="account-opt-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="logout-btn" id="logoutBtn" title="Se déconnecter" aria-label="Se déconnecter">
+            <svg class="logout-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span class="logout-confirm-text" aria-hidden="true">Quitter ?</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Grille principale 2x2 -->
+      <div class="cards-grid">
+        <!-- CARTE 1 : LENTILLES & SOLUTIONS -->
+        <article class="order-card order-card--lentilles order-card--editorial-light">
+          <div class="card-bg-media" aria-hidden="true">
+            <img
+              src="assets/products/lentilles-bg-tall.jpg?v=4"
+              alt=""
+              class="card-bg-img"
+              width="760"
+              height="1480"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="card-bg-scrim card-bg-scrim--light"></div>
+          </div>
+
+          <div class="card-copy">
+            <div class="card-eyebrow-row">
+              <span class="card-accent-rule" aria-hidden="true"></span>
+              <span class="card-eyebrow">COMMANDE</span>
+            </div>
+            <h2 class="card-title">LENTILLES<br />&amp; SOLUTIONS</h2>
+          </div>
+
+          <div class="card-actions card-actions--pair">
+            <button type="button" class="pill-btn pill-btn--primary">
+              <span>Livraison en magasin</span>
+            </button>
+            <button type="button" class="pill-btn">
+              <span>Livraison à domicile</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARTE 2 : VERRES & ÉQUIPEMENT MONTÉ -->
+        <article class="order-card order-card--verres order-card--editorial-light">
+          <div class="card-bg-media" aria-hidden="true">
+            <img
+              src="assets/products/verres-bg-tall.jpg"
+              alt=""
+              class="card-bg-img"
+              width="760"
+              height="1350"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="card-bg-scrim card-bg-scrim--light"></div>
+          </div>
+
+          <div class="card-copy">
+            <div class="card-eyebrow-row">
+              <span class="card-accent-rule" aria-hidden="true"></span>
+              <span class="card-eyebrow">COMMANDE</span>
+            </div>
+            <h2 class="card-title">VERRES &amp;<br />ÉQUIPEMENT MONTÉ</h2>
+          </div>
+
+          <div class="card-actions card-actions--pair card-actions--asym">
+            <button type="button" class="pill-btn pill-btn--primary">
+              <span>Verres</span>
+            </button>
+            <button type="button" class="pill-btn">
+              <span translate="no">LaPtiteCollection CCSO</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARTE 3 : MONTURES OPTIQUES & SOLAIRES (Carte éditoriale contrastée) -->
+        <article class="order-card order-card--montures order-card--editorial">
+          <div class="card-bg-media" aria-hidden="true">
+            <img
+              src="assets/products/montures-bg.jpg?v=2"
+              alt=""
+              class="card-bg-img"
+              width="1344"
+              height="756"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="card-bg-scrim"></div>
+          </div>
+
+          <div class="card-copy">
+            <div class="card-eyebrow-row">
+              <span class="card-accent-rule" aria-hidden="true"></span>
+              <span class="card-eyebrow">COMMANDE</span>
+            </div>
+            <h2 class="card-title">MONTURES OPTIQUES<br />&amp; SOLAIRES</h2>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="pill-btn pill-btn--glass-light">
+              <span>Espace montures</span>
+              <svg class="pill-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- CARTE 4 : INSTRUMENTS ET MATÉRIEL D'ATELIER -->
+        <article class="order-card order-card--instruments order-card--editorial-light">
+          <div class="card-bg-media" aria-hidden="true">
+            <img
+              src="assets/products/instruments-bg.jpg?v=2"
+              alt=""
+              class="card-bg-img"
+              width="1344"
+              height="756"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="card-bg-scrim card-bg-scrim--light"></div>
+          </div>
+
+          <div class="card-copy">
+            <div class="card-eyebrow-row">
+              <span class="card-accent-rule" aria-hidden="true"></span>
+              <span class="card-eyebrow">COMMANDE</span>
+            </div>
+            <h2 class="card-title">INSTRUMENTS ET<br />MATÉRIEL D'ATELIER</h2>
+          </div>
+
+          <div class="card-actions card-actions--pair card-actions--asym">
+            <button type="button" class="pill-btn pill-btn--primary">
+              <span>Instruments</span>
+            </button>
+            <button type="button" class="pill-btn">
+              <span>Nettoyants et Rangements</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Barre de navigation inférieure flottante -->
+      <nav class="floating-dock" aria-label="Raccourcis espace professionnel">
+        <button type="button" class="dock-item">
+          <span class="dock-icon dock-icon--cyan" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="7" height="9" x="3" y="3" rx="1.5"/>
+              <rect width="7" height="5" x="14" y="3" rx="1.5"/>
+              <rect width="7" height="9" x="14" y="12" rx="1.5"/>
+              <rect width="7" height="5" x="3" y="16" rx="1.5"/>
+            </svg>
+          </span>
+          <span class="dock-label">ESPACE PRO</span>
+        </button>
+
+        <button type="button" class="dock-item">
+          <span class="dock-icon dock-icon--cobalt" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </span>
+          <span class="dock-label">COMMANDES</span>
+        </button>
+
+        <button type="button" class="dock-item">
+          <span class="dock-icon dock-icon--violet" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 11 18-5v12L3 14v-3z"/>
+              <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+            </svg>
+          </span>
+          <span class="dock-label">PLV &amp; COMM</span>
+        </button>
+
+        <button type="button" class="dock-item">
+          <span class="dock-icon dock-icon--pink" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M7 18.7a5 5 0 0 1 10 0"/>
+            </svg>
+          </span>
+          <span class="dock-label">VOTRE PROFIL</span>
+        </button>
+      </nav>
+
+      <!-- Pied de page légal discret -->
+      <footer class="legal-footer" aria-label="Liens utiles et mentions légales">
+        <button type="button" class="legal-replay-btn" id="replayTourBtn">Visite guidée</button>
+        <span class="legal-sep" aria-hidden="true">-</span>
+        <a href="https://www.ophtalmic-espace.fr/EspaceClient/Support.html" target="_blank" rel="noopener noreferrer">Support</a>
+        <span class="legal-sep" aria-hidden="true">-</span>
+        <a href="https://www.ophtalmic-compagnie.fr/PDF/ConditionsGeneralesdeVenteOphtalmic" target="_blank" rel="noopener noreferrer">CGV</a>
+        <span class="legal-sep" aria-hidden="true">-</span>
+        <a href="https://www.ophtalmic-compagnie.fr/PDF/ConditionsGeneralesdeVenteOphtalmic" target="_blank" rel="noopener noreferrer">CGV OIS</a>
+        <span class="legal-sep" aria-hidden="true">-</span>
+        <a href="https://www.ophtalmic-espace.fr/EspaceClient/Mentions.aspx" target="_blank" rel="noopener noreferrer">CGU et Mentions légales</a>
+        <span class="legal-sep" aria-hidden="true">-</span>
+        <span class="legal-citeo" translate="no">Citeo FR233036_01JMMR</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Visite guidée / Onboarding première visite -->
+  <div class="ob-root" id="onboardingRoot" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden>
+    <div class="ob-backdrop" id="obBackdrop" aria-hidden="true"></div>
+    <div class="ob-spotlight" id="obSpotlight" aria-hidden="true"></div>
+    <svg class="ob-arrow-layer" id="obArrowLayer" aria-hidden="true">
+      <defs>
+        <linearGradient id="obArrowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38BDF8" />
+          <stop offset="100%" stop-color="#FFFFFF" />
+        </linearGradient>
+        <marker id="obArrowHead" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+      <path id="obArrowPath" class="ob-arrow-path" d="" marker-end="url(#obArrowHead)" />
+    </svg>
+
+    <div class="ob-card" id="obCard">
+      <div class="ob-card-top">
+        <span class="ob-badge">
+          <span class="ob-badge-dot" aria-hidden="true"></span>
+          <span id="obStepCount">NOUVEAUTÉ · 1 / 5</span>
+        </span>
+        <button type="button" class="ob-close" id="obCloseBtn" aria-label="Fermer la visite guidée">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <h3 class="ob-title" id="obTitle"></h3>
+      <p class="ob-desc" id="obDesc"></p>
+
+      <div class="ob-footer">
+        <div class="ob-dots" id="obDots" aria-hidden="true"></div>
+        <div class="ob-actions">
+          <button type="button" class="ob-btn-ghost" id="obPrevBtn">Précédent</button>
+          <button type="button" class="ob-btn-primary" id="obNextBtn">
+            <span id="obNextLabel">Suivant</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Vidéo de Présentation du Nouveau Portail -->
+  <div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Vidéo de présentation du nouvel e-SPACE" hidden>
+    <div class="video-modal-backdrop" id="videoModalBackdrop" aria-hidden="true"></div>
+    <div class="video-modal-shell">
+      <div class="video-modal-head">
+        <div class="video-modal-title-group">
+          <span class="ob-badge"><span class="ob-badge-dot" aria-hidden="true"></span>PRÉSENTATION</span>
+          <span class="video-modal-title">Découvrez votre nouvel e-SPACE</span>
+        </div>
+        <button type="button" class="video-modal-close" id="videoModalClose" aria-label="Fermer la vidéo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="video-modal-stage">
+        <video id="presentationVideo" class="video-modal-player" controls playsinline preload="metadata">
+          <source src="assets/presentation-espace.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
