@@ -81,6 +81,12 @@ button {
   border: 0;
 }
 
+/* Éléments mobiles masqués sur desktop */
+.mobile-topbar,
+.mobile-drawer {
+  display: none;
+}
+
 /* ==========================================================================
    1. SPLIT-SCREEN GLOBAL LAYOUT (Desktop 100vh, colonne gauche calée 3:4)
    ========================================================================== */
@@ -1362,36 +1368,275 @@ button {
 }
 
 @media (max-width: 720px) {
+  .mobile-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(242, 245, 248, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .mobile-topbar-logo {
+    height: 26px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .mobile-burger-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: var(--ink-black);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
+    transition: background-color 0.2s, transform 0.15s;
+  }
+
+  .mobile-burger-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Drawer mobile coulissant */
+  .mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    display: block;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s var(--ease-out);
+  }
+
+  .mobile-drawer[hidden] {
+    display: none;
+  }
+
+  .mobile-drawer.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(12, 18, 30, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .mobile-drawer-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(336px, 88vw);
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+    box-shadow: -18px 0 48px -12px rgba(12, 18, 30, 0.28);
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mobile-drawer.is-open .mobile-drawer-panel {
+    transform: translateX(0);
+  }
+
+  .mobile-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .mobile-drawer-logo {
+    height: 26px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+  }
+
+  .mobile-drawer-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #F4F6FA;
+    color: var(--ink-dark);
+    display: grid;
+    place-items: center;
+  }
+
+  .mobile-client-box {
+    background: #F4F6FA;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    border-radius: 18px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mobile-client-active {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .mobile-client-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .mobile-client-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink-black);
+    letter-spacing: -0.015em;
+  }
+
+  .mobile-store-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(15, 23, 42, 0.07);
+  }
+
+  .mobile-store-opt {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-align: left;
+    transition: background-color 0.18s, color 0.18s;
+  }
+
+  .mobile-store-opt.is-selected {
+    background: #FFFFFF;
+    color: var(--ink-black);
+    box-shadow: 0 2px 8px -3px rgba(15, 23, 42, 0.10);
+  }
+
+  .mobile-store-code {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-muted);
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobile-nav-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    padding: 0 6px 4px;
+  }
+
+  .mobile-nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px;
+    border-radius: 15px;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.055);
+    transition: background-color 0.18s;
+  }
+
+  .mobile-nav-item:active {
+    background: #F4F6FA;
+  }
+
+  .mobile-nav-item .dock-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mobile-nav-label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--ink-dark);
+  }
+
+  .mobile-nav-chevron {
+    margin-left: auto;
+    color: var(--ink-muted);
+  }
+
+  .mobile-drawer-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .mobile-logout-btn {
+    width: 100%;
+    height: 44px;
+    border-radius: 999px;
+    background: #FFF2F4;
+    border: 1px solid rgba(200, 40, 56, 0.16);
+    color: #B42334;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
   .hero-column {
     height: auto;
     aspect-ratio: 3 / 4;
   }
 
   .dashboard-column {
-    padding: 20px 16px calc(28px + env(safe-area-inset-bottom, 0px));
-    gap: 18px;
+    padding: 18px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+    gap: 16px;
+  }
+
+  /* Sur mobile, infos client + dock sont dans le menu burger */
+  .session-controls,
+  .floating-dock {
+    display: none;
   }
 
   .session-bar {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: 10px;
   }
 
   .dispatch-wrap,
-  .dispatch-popover,
-  .session-controls {
-    width: 100%;
-  }
-
-  .session-controls {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .account-menu {
-    left: 0;
-    right: auto;
+  .dispatch-popover {
     width: 100%;
   }
 

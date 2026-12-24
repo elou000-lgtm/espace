@@ -541,4 +541,89 @@
       }
     });
   }
+
+  /* ------------------------------------------------------------------------
+     Menu Burger Mobile (Infos client + Espace Pro, Commandes, PLV, Profil)
+     ------------------------------------------------------------------------ */
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+  const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+  const mobileAccountCode = document.getElementById('mobileAccountCode');
+  const mobileAccountName = document.getElementById('mobileAccountName');
+  const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
+
+  if (mobileMenuBtn && mobileDrawer) {
+    function openMobileDrawer() {
+      mobileDrawer.hidden = false;
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => mobileDrawer.classList.add('is-open'));
+    }
+
+    function closeMobileDrawer() {
+      if (mobileDrawer.hidden) return;
+      mobileDrawer.classList.remove('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (!mobileDrawer.classList.contains('is-open')) {
+          mobileDrawer.hidden = true;
+        }
+      }, 320);
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileDrawer);
+    if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', closeMobileDrawer);
+    if (mobileDrawerBackdrop) mobileDrawerBackdrop.addEventListener('click', closeMobileDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileDrawer.hidden) {
+        closeMobileDrawer();
+      }
+    });
+
+    // Changement de magasin synchronisé avec la barre desktop
+    mobileDrawer.querySelectorAll('.mobile-store-opt').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const code = opt.dataset.code;
+        const name = opt.dataset.name;
+        mobileDrawer.querySelectorAll('.mobile-store-opt').forEach((o) => {
+          const sel = o === opt;
+          o.classList.toggle('is-selected', sel);
+          o.setAttribute('aria-selected', String(sel));
+        });
+        if (mobileAccountCode) mobileAccountCode.textContent = `N° ${code}`;
+        if (mobileAccountName) mobileAccountName.textContent = name;
+        if (accountCode) accountCode.textContent = `N° ${code}`;
+        if (accountName) accountName.textContent = name;
+        if (accountMenu) {
+          accountMenu.querySelectorAll('.account-option').forEach((o) => {
+            const sel = o.dataset.code === code;
+            o.classList.toggle('is-selected', sel);
+            o.setAttribute('aria-selected', String(sel));
+          });
+        }
+        showToast(`Magasin actif : ${name}`);
+      });
+    });
+
+    mobileDrawer.querySelectorAll('.mobile-nav-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const label = item.querySelector('.mobile-nav-label')?.textContent?.trim();
+        closeMobileDrawer();
+        if (label) showToast(`Ouverture de ${label}…`);
+      });
+    });
+
+    if (mobileLogoutBtn) {
+      mobileLogoutBtn.addEventListener('click', () => {
+        closeMobileDrawer();
+        showToast('Session déconnectée — redirection vers la connexion…');
+        setTimeout(() => {
+          window.location.href = 'login.html';
+        }, 600);
+      });
+    }
+  }
 })();
