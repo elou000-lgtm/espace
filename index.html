@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <!-- Barre supérieure mobile avec logo + menu burger (masquée sur desktop) -->
@@ -36,29 +36,57 @@
         </button>
       </div>
 
-      <!-- Informations client & changement de magasin -->
+      <!-- Informations client & sélecteur de magasin déroulable avec recherche -->
       <section class="mobile-client-box" aria-label="Informations client">
-        <div class="mobile-client-active">
-          <span class="mobile-client-meta">
-            <span class="account-online-dot" aria-hidden="true"></span>
-            <span class="account-code" id="mobileAccountCode">N° 0147636969</span>
+        <button
+          type="button"
+          class="mobile-client-trigger"
+          id="mobileStoreToggle"
+          aria-expanded="false"
+          aria-controls="mobileStorePicker"
+        >
+          <span class="mobile-client-active">
+            <span class="mobile-client-meta">
+              <span class="account-online-dot" aria-hidden="true"></span>
+              <span class="account-code" id="mobileAccountCode">N° 0147636969</span>
+            </span>
+            <span class="mobile-client-name" id="mobileAccountName">WAGRAM CONTACT LUZ</span>
           </span>
-          <span class="mobile-client-name" id="mobileAccountName">WAGRAM CONTACT LUZ</span>
-        </div>
+          <svg class="mobile-store-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
 
-        <div class="mobile-store-list" role="listbox" aria-label="Changer de magasin">
-          <button type="button" class="mobile-store-opt is-selected" role="option" aria-selected="true" data-code="0147636969" data-name="WAGRAM CONTACT LUZ">
-            <span>WAGRAM CONTACT LUZ</span>
-            <span class="mobile-store-code">0147636969</span>
-          </button>
-          <button type="button" class="mobile-store-opt" role="option" aria-selected="false" data-code="0142651840" data-name="OPTIQUE SAINT-HONORÉ">
-            <span>OPTIQUE SAINT-HONORÉ</span>
-            <span class="mobile-store-code">0142651840</span>
-          </button>
-          <button type="button" class="mobile-store-opt" role="option" aria-selected="false" data-code="0145482210" data-name="MONCEAU VISION PLUS">
-            <span>MONCEAU VISION PLUS</span>
-            <span class="mobile-store-code">0145482210</span>
-          </button>
+        <div class="mobile-store-picker" id="mobileStorePicker" hidden>
+          <div class="mobile-store-search-wrap">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input
+              type="search"
+              id="mobileStoreSearch"
+              class="mobile-store-search"
+              placeholder="Rechercher un magasin ou n°…"
+              autocomplete="off"
+              aria-label="Rechercher un magasin"
+            />
+          </div>
+
+          <div class="mobile-store-list" id="mobileStoreList" role="listbox" aria-label="Changer de magasin">
+            <button type="button" class="mobile-store-opt is-selected" role="option" aria-selected="true" data-code="0147636969" data-name="WAGRAM CONTACT LUZ">
+              <span>WAGRAM CONTACT LUZ</span>
+              <span class="mobile-store-code">0147636969</span>
+            </button>
+            <button type="button" class="mobile-store-opt" role="option" aria-selected="false" data-code="0142651840" data-name="OPTIQUE SAINT-HONORÉ">
+              <span>OPTIQUE SAINT-HONORÉ</span>
+              <span class="mobile-store-code">0142651840</span>
+            </button>
+            <button type="button" class="mobile-store-opt" role="option" aria-selected="false" data-code="0145482210" data-name="MONCEAU VISION PLUS">
+              <span>MONCEAU VISION PLUS</span>
+              <span class="mobile-store-code">0145482210</span>
+            </button>
+          </div>
+          <p class="mobile-store-empty" id="mobileStoreEmpty" hidden>Aucun magasin trouvé.</p>
         </div>
       </section>
 
@@ -638,6 +666,6 @@
     </button>
   </div>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

@@ -550,9 +550,26 @@
   const mobileDrawerClose = document.getElementById('mobileDrawerClose');
   const mobileAccountCode = document.getElementById('mobileAccountCode');
   const mobileAccountName = document.getElementById('mobileAccountName');
+  const mobileStoreToggle = document.getElementById('mobileStoreToggle');
+  const mobileStorePicker = document.getElementById('mobileStorePicker');
+  const mobileStoreSearch = document.getElementById('mobileStoreSearch');
+  const mobileStoreEmpty = document.getElementById('mobileStoreEmpty');
   const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
 
   if (mobileMenuBtn && mobileDrawer) {
+    function setMobileStorePicker(open) {
+      if (!mobileStorePicker || !mobileStoreToggle) return;
+      mobileStorePicker.hidden = !open;
+      mobileStoreToggle.setAttribute('aria-expanded', String(open));
+      if (!open && mobileStoreSearch) {
+        mobileStoreSearch.value = '';
+        mobileDrawer.querySelectorAll('.mobile-store-opt').forEach((o) => {
+          o.hidden = false;
+        });
+        if (mobileStoreEmpty) mobileStoreEmpty.hidden = true;
+      }
+    }
+
     function openMobileDrawer() {
       mobileDrawer.hidden = false;
       mobileMenuBtn.setAttribute('aria-expanded', 'true');
@@ -565,6 +582,7 @@
       mobileDrawer.classList.remove('is-open');
       mobileMenuBtn.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
+      setMobileStorePicker(false);
       setTimeout(() => {
         if (!mobileDrawer.classList.contains('is-open')) {
           mobileDrawer.hidden = true;
@@ -575,6 +593,30 @@
     mobileMenuBtn.addEventListener('click', openMobileDrawer);
     if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', closeMobileDrawer);
     if (mobileDrawerBackdrop) mobileDrawerBackdrop.addEventListener('click', closeMobileDrawer);
+
+    if (mobileStoreToggle && mobileStorePicker) {
+      mobileStoreToggle.addEventListener('click', () => {
+        const opening = mobileStorePicker.hidden;
+        setMobileStorePicker(opening);
+        if (opening && mobileStoreSearch) {
+          setTimeout(() => mobileStoreSearch.focus(), 60);
+        }
+      });
+    }
+
+    if (mobileStoreSearch) {
+      mobileStoreSearch.addEventListener('input', () => {
+        const q = mobileStoreSearch.value.trim().toLowerCase();
+        let visibleCount = 0;
+        mobileDrawer.querySelectorAll('.mobile-store-opt').forEach((opt) => {
+          const hay = `${opt.dataset.name || ''} ${opt.dataset.code || ''}`.toLowerCase();
+          const match = !q || hay.includes(q);
+          opt.hidden = !match;
+          if (match) visibleCount += 1;
+        });
+        if (mobileStoreEmpty) mobileStoreEmpty.hidden = visibleCount > 0;
+      });
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !mobileDrawer.hidden) {
@@ -603,6 +645,7 @@
             o.setAttribute('aria-selected', String(sel));
           });
         }
+        setMobileStorePicker(false);
         showToast(`Magasin actif : ${name}`);
       });
     });

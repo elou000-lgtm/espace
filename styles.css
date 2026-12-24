@@ -1497,16 +1497,26 @@ button {
     background: #F4F6FA;
     border: 1px solid rgba(15, 23, 42, 0.06);
     border-radius: 18px;
-    padding: 14px;
+    padding: 12px 14px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
+  }
+
+  .mobile-client-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
   }
 
   .mobile-client-active {
     display: flex;
     flex-direction: column;
     gap: 3px;
+    min-width: 0;
   }
 
   .mobile-client-meta {
@@ -1520,14 +1530,78 @@ button {
     font-weight: 800;
     color: var(--ink-black);
     letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-store-chevron {
+    color: var(--ink-soft);
+    flex-shrink: 0;
+    transition: transform 0.24s var(--ease-out);
+  }
+
+  .mobile-client-trigger[aria-expanded="true"] .mobile-store-chevron {
+    transform: rotate(180deg);
+  }
+
+  .mobile-store-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(15, 23, 42, 0.07);
+  }
+
+  .mobile-store-picker[hidden] {
+    display: none;
+  }
+
+  .mobile-store-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    color: var(--ink-muted);
+  }
+
+  .mobile-store-search {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12.5px;
+    color: var(--ink-black);
+  }
+
+  .mobile-store-search::placeholder {
+    color: var(--ink-muted);
   }
 
   .mobile-store-list {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding-top: 8px;
-    border-top: 1px solid rgba(15, 23, 42, 0.07);
+    gap: 4px;
+    max-height: 184px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 2px;
+  }
+
+  .mobile-store-empty {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+    padding: 8px 4px;
+  }
+
+  .mobile-store-empty[hidden] {
+    display: none;
   }
 
   .mobile-store-opt {
