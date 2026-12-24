@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <!-- Barre supérieure mobile avec logo + menu burger (masquée sur desktop) -->
@@ -568,6 +568,77 @@
     </div>
   </div>
 
-  <script src="app.js?v=15"></script>
+  <!-- Bouton flottant mobile (Speed Dial : Espace Pro, Commandes, PLV & Comm, Votre Profil) -->
+  <div class="mobile-fab-wrap" id="mobileFabWrap">
+    <div class="mobile-fab-backdrop" id="mobileFabBackdrop" aria-hidden="true"></div>
+
+    <div class="mobile-fab-menu" id="mobileFabMenu" role="menu" aria-label="Raccourcis espace professionnel">
+      <button type="button" class="mobile-fab-item" role="menuitem">
+        <span class="mobile-fab-label">ESPACE PRO</span>
+        <span class="mobile-fab-icon dock-icon dock-icon--cyan" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1.5"/>
+            <rect width="7" height="5" x="14" y="3" rx="1.5"/>
+            <rect width="7" height="9" x="14" y="12" rx="1.5"/>
+            <rect width="7" height="5" x="3" y="16" rx="1.5"/>
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-fab-item" role="menuitem">
+        <span class="mobile-fab-label">COMMANDES</span>
+        <span class="mobile-fab-icon dock-icon dock-icon--cobalt" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+            <path d="M3 6h18"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-fab-item" role="menuitem">
+        <span class="mobile-fab-label">PLV &amp; COMM</span>
+        <span class="mobile-fab-icon dock-icon dock-icon--violet" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m3 11 18-5v12L3 14v-3z"/>
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+          </svg>
+        </span>
+      </button>
+
+      <button type="button" class="mobile-fab-item" role="menuitem">
+        <span class="mobile-fab-label">VOTRE PROFIL</span>
+        <span class="mobile-fab-icon dock-icon dock-icon--pink" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M7 18.7a5 5 0 0 1 10 0"/>
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      class="mobile-fab-trigger"
+      id="mobileFabTrigger"
+      aria-label="Ouvrir les raccourcis Espace Pro"
+      aria-expanded="false"
+      aria-controls="mobileFabMenu"
+    >
+      <svg class="fab-icon-grid" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="7" height="7" x="3" y="3" rx="1.8"/>
+        <rect width="7" height="7" x="14" y="3" rx="1.8"/>
+        <rect width="7" height="7" x="14" y="14" rx="1.8"/>
+        <rect width="7" height="7" x="3" y="14" rx="1.8"/>
+      </svg>
+      <svg class="fab-icon-close" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="app.js?v=16"></script>
 </body>
 </html>

@@ -625,4 +625,48 @@
       });
     }
   }
+
+  /* ------------------------------------------------------------------------
+     Bouton flottant mobile (Speed Dial : Espace Pro, Commandes, PLV, Profil)
+     ------------------------------------------------------------------------ */
+  const mobileFabWrap = document.getElementById('mobileFabWrap');
+  const mobileFabTrigger = document.getElementById('mobileFabTrigger');
+  const mobileFabBackdrop = document.getElementById('mobileFabBackdrop');
+
+  if (mobileFabWrap && mobileFabTrigger) {
+    function toggleMobileFab(forceOpen) {
+      const open = typeof forceOpen === 'boolean'
+        ? forceOpen
+        : !mobileFabWrap.classList.contains('is-open');
+      mobileFabWrap.classList.toggle('is-open', open);
+      mobileFabTrigger.setAttribute('aria-expanded', String(open));
+      mobileFabTrigger.setAttribute(
+        'aria-label',
+        open ? 'Fermer les raccourcis Espace Pro' : 'Ouvrir les raccourcis Espace Pro'
+      );
+    }
+
+    mobileFabTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMobileFab();
+    });
+
+    if (mobileFabBackdrop) {
+      mobileFabBackdrop.addEventListener('click', () => toggleMobileFab(false));
+    }
+
+    mobileFabWrap.querySelectorAll('.mobile-fab-item').forEach((item) => {
+      item.addEventListener('click', () => {
+        const label = item.querySelector('.mobile-fab-label')?.textContent?.trim();
+        toggleMobileFab(false);
+        if (label) showToast(`Ouverture de ${label}…`);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileFabWrap.classList.contains('is-open')) {
+        toggleMobileFab(false);
+      }
+    });
+  }
 })();
