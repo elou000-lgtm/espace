@@ -215,8 +215,13 @@
   const obRoot = document.getElementById('onboardingRoot');
   const obBackdrop = document.getElementById('obBackdrop');
   const obSpotlight = document.getElementById('obSpotlight');
+  const obArrowGlow = document.getElementById('obArrowGlow');
   const obArrowPath = document.getElementById('obArrowPath');
+  const obTargetDot = document.getElementById('obTargetDot');
+  const obTargetPing = document.getElementById('obTargetPing');
   const obCard = document.getElementById('obCard');
+  const obProgressFill = document.getElementById('obProgressFill');
+  const obBody = document.getElementById('obBody');
   const obStepCount = document.getElementById('obStepCount');
   const obTitle = document.getElementById('obTitle');
   const obDesc = document.getElementById('obDesc');
@@ -276,8 +281,35 @@
 
     function buildDots() {
       obDots.innerHTML = steps
-        .map((_, i) => `<span class="ob-dot${i === stepIndex ? ' is-active' : ''}"></span>`)
+        .map((_, i) => `<button type="button" class="ob-dot${i === stepIndex ? ' is-active' : ''}" data-step="${i}" aria-label="Aller à l'étape ${i + 1}"></button>`)
         .join('');
+      obDots.querySelectorAll('.ob-dot').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          stepIndex = Number(dot.dataset.step);
+          renderStep();
+        });
+      });
+    }
+
+    function burstSparkles(originEl) {
+      if (!originEl) return;
+      const rect = originEl.getBoundingClientRect();
+      const ox = rect.left + rect.width / 2;
+      const oy = rect.top + rect.height / 2;
+      const colors = ['#24A9E1', '#165DFC', '#6D4AF6', '#38BDF8', '#FFFFFF'];
+      for (let i = 0; i < 18; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'ob-sparkle';
+        const angle = (Math.PI * 2 * i) / 18 + (Math.random() - 0.5) * 0.3;
+        const dist = 46 + Math.random() * 68;
+        dot.style.left = `${ox}px`;
+        dot.style.top = `${oy}px`;
+        dot.style.background = colors[i % colors.length];
+        dot.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        dot.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 900);
+      }
     }
 
     function positionStep() {
@@ -370,7 +402,17 @@
         cy = (y1 + y2) / 2;
       }
 
-      obArrowPath.setAttribute('d', `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`);
+      const pathD = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
+      obArrowPath.setAttribute('d', pathD);
+      if (obArrowGlow) obArrowGlow.setAttribute('d', pathD);
+      if (obTargetDot) {
+        obTargetDot.setAttribute('cx', x2);
+        obTargetDot.setAttribute('cy', y2);
+      }
+      if (obTargetPing) {
+        obTargetPing.setAttribute('cx', x2);
+        obTargetPing.setAttribute('cy', y2);
+      }
     }
 
     function renderStep() {
@@ -380,6 +422,14 @@
       obDesc.textContent = step.desc;
       obPrevBtn.hidden = stepIndex === 0;
       obNextLabel.textContent = stepIndex === steps.length - 1 ? 'C’est parti' : 'Suivant';
+      if (obProgressFill) {
+        obProgressFill.style.width = `${((stepIndex + 1) / steps.length) * 100}%`;
+      }
+      if (obBody) {
+        obBody.classList.remove('is-entering');
+        void obBody.offsetWidth;
+        obBody.classList.add('is-entering');
+      }
       buildDots();
       requestAnimationFrame(positionStep);
     }
@@ -414,6 +464,7 @@
         stepIndex += 1;
         renderStep();
       } else {
+        burstSparkles(obNextBtn);
         closeTour(true);
         showToast('Bonne navigation sur votre nouvel e-SPACE !');
       }

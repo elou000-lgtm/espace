@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
   <div class="split-portal">
@@ -374,16 +374,24 @@
       <defs>
         <linearGradient id="obArrowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#38BDF8" />
-          <stop offset="100%" stop-color="#FFFFFF" />
+          <stop offset="55%" stop-color="#FFFFFF" />
+          <stop offset="100%" stop-color="#8B5CF6" />
         </linearGradient>
         <marker id="obArrowHead" markerWidth="10" markerHeight="10" refX="7" refY="5" orient="auto">
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
         </marker>
       </defs>
+      <path id="obArrowGlow" class="ob-arrow-glow" d="" />
       <path id="obArrowPath" class="ob-arrow-path" d="" marker-end="url(#obArrowHead)" />
+      <circle id="obTargetPing" class="ob-target-ping" cx="-100" cy="-100" r="6" />
+      <circle id="obTargetDot" class="ob-target-dot" cx="-100" cy="-100" r="4.5" />
     </svg>
 
     <div class="ob-card" id="obCard">
+      <div class="ob-progress-track" aria-hidden="true">
+        <div class="ob-progress-fill" id="obProgressFill"></div>
+      </div>
+
       <div class="ob-card-top">
         <span class="ob-badge">
           <span class="ob-badge-dot" aria-hidden="true"></span>
@@ -396,16 +404,18 @@
         </button>
       </div>
 
-      <h3 class="ob-title" id="obTitle"></h3>
-      <p class="ob-desc" id="obDesc"></p>
+      <div class="ob-body" id="obBody">
+        <h3 class="ob-title" id="obTitle"></h3>
+        <p class="ob-desc" id="obDesc"></p>
+      </div>
 
       <div class="ob-footer">
-        <div class="ob-dots" id="obDots" aria-hidden="true"></div>
+        <div class="ob-dots" id="obDots" role="tablist" aria-label="Étapes de la visite"></div>
         <div class="ob-actions">
           <button type="button" class="ob-btn-ghost" id="obPrevBtn">Précédent</button>
           <button type="button" class="ob-btn-primary" id="obNextBtn">
             <span id="obNextLabel">Suivant</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="ob-btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
             </svg>
           </button>
@@ -437,6 +447,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>
