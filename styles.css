@@ -1540,16 +1540,8 @@ button {
   .mobile-drawer-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-  }
-
-  .mobile-drawer-logo {
-    height: 26px;
-    width: auto;
-    display: block;
-    object-fit: contain;
+    justify-content: flex-end;
+    padding-bottom: 4px;
   }
 
   .mobile-drawer-close {
