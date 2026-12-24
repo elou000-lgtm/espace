@@ -254,14 +254,6 @@
         desc: 'Un seul message essentiel, sans distraction. Cliquez dessus à tout moment pour dérouler l’annonce complète.'
       },
       {
-        selector: '.session-controls',
-        placement: 'bottom',
-        pad: 10,
-        radius: 16,
-        title: 'Changement de magasin rapide',
-        desc: 'Basculez en un clic entre vos points de vente et déconnectez votre session en toute sécurité.'
-      },
-      {
         selector: '.cards-grid',
         placement: 'left',
         pad: 12,
