@@ -459,7 +459,6 @@
       } else {
         burstSparkles(obNextBtn);
         closeTour(true);
-        showToast('Bonne navigation ! Relancez la visite à tout moment via « Visite guidée » en bas de page.');
       }
     });
 
