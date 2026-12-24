@@ -1895,7 +1895,7 @@ button {
   }
 
   .dashboard-column {
-    padding: 18px 16px calc(92px + env(safe-area-inset-bottom, 0px));
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
     gap: 16px;
   }
 
