@@ -29,13 +29,16 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -256,7 +259,9 @@ button {
     transform: scale(1);
     opacity: 0.65;
   }
-  70%, 100% {
+
+  70%,
+  100% {
     transform: scale(3.1);
     opacity: 0;
   }
@@ -1373,6 +1378,7 @@ button {
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1380,7 +1386,10 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
@@ -1390,6 +1399,7 @@ button {
    RESPONSIVE : TABLETTE & MOBILE
    ========================================================================== */
 @media (max-width: 1100px) {
+
   html,
   body {
     height: auto;
@@ -1796,10 +1806,21 @@ button {
     transform: translateY(0) scale(1);
   }
 
-  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(4) { transition-delay: 0ms; }
-  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(3) { transition-delay: 45ms; }
-  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(2) { transition-delay: 90ms; }
-  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(1) { transition-delay: 135ms; }
+  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(4) {
+    transition-delay: 0ms;
+  }
+
+  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(3) {
+    transition-delay: 45ms;
+  }
+
+  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  .mobile-fab-wrap.is-open .mobile-fab-item:nth-child(1) {
+    transition-delay: 135ms;
+  }
 
   .mobile-fab-label {
     font-size: 12.5px;
@@ -2014,6 +2035,7 @@ button {
     opacity: 0;
     transform: scale(1.035);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -2025,6 +2047,7 @@ button {
     opacity: 0;
     transform: translateY(14px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2036,6 +2059,7 @@ button {
     opacity: 0;
     transform: translateY(22px) scale(0.985);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -2075,6 +2099,7 @@ button {
     opacity: 0;
     transform: translateY(64px) scale(0.97);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -2086,6 +2111,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .hero-column,
   .session-bar,
   .order-card--lentilles,
@@ -2117,8 +2143,9 @@ button {
 }
 
 @media (max-width: 900px) {
+
   .legal-replay-btn,
-  .legal-replay-btn + .legal-sep,
+  .legal-replay-btn+.legal-sep,
   .ob-root {
     display: none !important;
   }
@@ -2167,13 +2194,16 @@ button {
 }
 
 @keyframes obHaloPulse {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow:
       0 0 0 9999px rgba(10, 15, 28, 0.62),
       0 0 0 2px rgba(255, 255, 255, 0.96),
       0 0 0 6px rgba(56, 189, 248, 0.22),
       0 0 36px 6px rgba(56, 189, 248, 0.28);
   }
+
   50% {
     box-shadow:
       0 0 0 9999px rgba(10, 15, 28, 0.62),
@@ -2266,6 +2296,7 @@ button {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -2461,6 +2492,7 @@ button {
     opacity: 1;
     transform: translate(0, 0) scale(1);
   }
+
   100% {
     opacity: 0;
     transform: translate(var(--dx), var(--dy)) scale(0.15);
