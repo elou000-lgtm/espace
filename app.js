@@ -237,8 +237,8 @@
         placement: 'right',
         pad: 0,
         radius: 0,
-        title: 'Vos campagnes & exclusivités',
-        desc: 'Retrouvez ici les lancements phares et offres partenaires Ophtalmic (ClearPlus, Movitra Milano) en plein écran.'
+        title: 'Nos offres marketing',
+        desc: 'Retrouvez ici, en plein écran, toutes nos offres marketing, nouveautés produits et opérations spéciales Ophtalmic.'
       },
       {
         selector: '.slider-arrows',
