@@ -1342,7 +1342,7 @@ button {
    ========================================================================== */
 @media (max-width: 1100px) {
   .split-portal {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     height: auto;
     overflow: visible;
   }
@@ -1377,6 +1377,8 @@ button {
 
   .split-portal,
   .dashboard-column {
+    width: 100%;
+    min-width: 0;
     max-width: 100%;
     overflow-x: clip;
   }
@@ -1404,14 +1406,13 @@ button {
   .mobile-burger-btn {
     width: 40px;
     height: 40px;
-    border-radius: 12px;
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     color: var(--ink-black);
     display: grid;
     place-items: center;
-    box-shadow: 0 2px 8px -2px rgba(15, 23, 42, 0.08);
-    transition: background-color 0.2s, transform 0.15s;
+    transition: opacity 0.18s, transform 0.15s;
   }
 
   .mobile-burger-btn:active {
@@ -1798,9 +1799,12 @@ button {
   }
 
   .cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
+    width: 100%;
+    max-width: 100%;
     max-height: none;
+    margin-inline: auto;
     gap: 16px;
   }
 
@@ -1810,6 +1814,8 @@ button {
   .order-card.order-card--instruments {
     grid-column: 1;
     grid-row: auto;
+    width: 100%;
+    min-width: 0;
     height: auto;
     min-height: 225px;
     align-self: stretch;
@@ -1817,6 +1823,8 @@ button {
   }
 
   .order-card {
+    width: 100%;
+    min-width: 0;
     min-height: 225px;
     padding: 20px 18px 18px;
   }
@@ -1877,6 +1885,8 @@ button {
     min-height: 38px;
     padding: 7px 12px;
     font-size: 12px;
+    white-space: normal;
+    text-align: center;
   }
 
   .order-card--verres .card-actions--pair .pill-btn:first-child,
