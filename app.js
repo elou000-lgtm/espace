@@ -270,7 +270,7 @@
         pad: 8,
         radius: 999,
         title: 'Nouvelle barre d’accès rapide',
-        desc: 'Accédez instantanément à votre Espace Pro, au suivi de commandes, aux supports PLV & Comm et à votre profil.'
+        desc: 'Accédez instantanément à votre Espace Pro, au suivi de commandes, aux supports PLV & Comm et à votre profil. Vous pourrez relancer cette visite à tout moment depuis « Visite guidée » en bas de page.'
       }
     ];
 
@@ -456,7 +456,7 @@
       } else {
         burstSparkles(obNextBtn);
         closeTour(true);
-        showToast('Bonne navigation sur votre nouvel e-SPACE !');
+        showToast('Bonne navigation ! Relancez la visite à tout moment via « Visite guidée » en bas de page.');
       }
     });
 
