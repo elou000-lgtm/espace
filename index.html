@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <div class="split-portal">
@@ -171,15 +171,18 @@
         <!-- CARTE 1 : LENTILLES & SOLUTIONS -->
         <article class="order-card order-card--lentilles order-card--editorial-light">
           <div class="card-bg-media" aria-hidden="true">
-            <img
-              src="assets/products/lentilles-bg-tall.jpg?v=4"
-              alt=""
-              class="card-bg-img"
-              width="760"
-              height="1480"
-              loading="eager"
-              decoding="async"
-            />
+            <picture>
+              <source media="(max-width: 720px)" srcset="assets/products/lentilles-bg.jpg?v=2" />
+              <img
+                src="assets/products/lentilles-bg-tall.jpg?v=4"
+                alt=""
+                class="card-bg-img"
+                width="760"
+                height="1480"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
             <div class="card-bg-scrim card-bg-scrim--light"></div>
           </div>
 
@@ -204,15 +207,18 @@
         <!-- CARTE 2 : VERRES & ÉQUIPEMENT MONTÉ -->
         <article class="order-card order-card--verres order-card--editorial-light">
           <div class="card-bg-media" aria-hidden="true">
-            <img
-              src="assets/products/verres-bg-tall.jpg"
-              alt=""
-              class="card-bg-img"
-              width="760"
-              height="1350"
-              loading="eager"
-              decoding="async"
-            />
+            <picture>
+              <source media="(max-width: 720px)" srcset="assets/products/verres-bg.jpg?v=2" />
+              <img
+                src="assets/products/verres-bg-tall.jpg"
+                alt=""
+                class="card-bg-img"
+                width="760"
+                height="1350"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
             <div class="card-bg-scrim card-bg-scrim--light"></div>
           </div>
 

@@ -740,6 +740,12 @@ button {
   pointer-events: none;
 }
 
+.card-bg-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .card-bg-img {
   width: 100%;
   height: 100%;
@@ -1347,6 +1353,7 @@ button {
 
   .cards-grid {
     grid-template-rows: auto;
+    max-height: none;
   }
 
   .order-card {
@@ -1390,7 +1397,8 @@ button {
   .cards-grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
-    gap: 18px;
+    max-height: none;
+    gap: 16px;
   }
 
   .order-card.order-card--lentilles,
@@ -1400,23 +1408,78 @@ button {
     grid-column: 1;
     grid-row: auto;
     height: auto;
-    min-height: 210px;
+    min-height: 225px;
     align-self: stretch;
     padding: 20px 18px 18px;
   }
 
   .order-card {
-    min-height: 205px;
+    min-height: 225px;
     padding: 20px 18px 18px;
   }
 
-  .card-copy {
-    max-width: 65%;
+  .card-bg-media picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
-  .card-actions--pair,
-  .card-actions--asym {
-    grid-template-columns: 1fr;
+  /* Cadrage paysage net sur mobile pour les 3 cartes claires */
+  .order-card--lentilles .card-bg-img {
+    object-position: 86% center;
+  }
+
+  .order-card--verres .card-bg-img {
+    object-position: 80% center;
+  }
+
+  .order-card--instruments .card-bg-img {
+    object-position: 92% center;
+  }
+
+  /* Voile clair uniquement sous le titre à gauche, pour laisser l'image nette à droite */
+  .order-card--lentilles .card-bg-scrim--light,
+  .order-card--verres .card-bg-scrim--light,
+  .order-card--instruments .card-bg-scrim--light {
+    background:
+      linear-gradient(96deg,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(252, 253, 255, 0.62) 34%,
+        rgba(248, 250, 253, 0.08) 56%,
+        rgba(248, 250, 253, 0.0) 74%);
+  }
+
+  .order-card--lentilles .card-copy,
+  .order-card--verres .card-copy,
+  .order-card--instruments .card-copy {
+    max-width: 56%;
+  }
+
+  /* Boutons compacts en 1 ligne horizontale en bas pour dégager le visuel produit */
+  .order-card--lentilles .card-actions--pair,
+  .order-card--verres .card-actions--pair,
+  .order-card--instruments .card-actions--pair {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .order-card--lentilles .card-actions--pair .pill-btn,
+  .order-card--verres .card-actions--pair .pill-btn,
+  .order-card--instruments .card-actions--pair .pill-btn {
+    width: auto;
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .order-card--verres .card-actions--pair .pill-btn:first-child,
+  .order-card--instruments .card-actions--pair .pill-btn:first-child {
+    flex: 0 0 auto;
+    padding-inline: 18px;
   }
 
   .floating-dock {
