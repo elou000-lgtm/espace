@@ -987,10 +987,12 @@ button {
   align-self: center;
   width: 100%;
   max-width: 960px;
+  margin-top: 6px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 14px 20px;
+  justify-content: space-evenly;
+  gap: 8px;
+  padding: 14px 24px;
   background: #FFFFFF;
   border-radius: 999px;
   border: 1px solid rgba(15, 23, 42, 0.055);
@@ -999,12 +1001,12 @@ button {
 }
 
 .dock-item {
-  flex: 1;
+  flex: 0 1 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 7px 12px;
+  gap: clamp(8px, 0.9vw, 12px);
+  padding: 7px clamp(10px, 1.1vw, 16px);
   border-radius: 999px;
   transition: background-color 0.2s var(--ease-out);
 }
@@ -1042,9 +1044,56 @@ button {
 }
 
 .dock-item:hover .dock-icon {
-  transform: translateY(-2px) scale(1.05);
-  background: #ECEFF5;
-  border-color: rgba(15, 23, 42, 0.12);
+  transform: translateY(-2px) scale(1.07);
+  background: #FFFFFF;
+  border-color: rgba(15, 23, 42, 0.10);
+  box-shadow: 0 8px 18px -6px rgba(15, 23, 42, 0.16);
+}
+
+.dock-item:hover .dock-icon--cyan svg {
+  animation: iconGridPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock-item:hover .dock-icon--cobalt svg {
+  animation: iconBagSwing 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  transform-origin: top center;
+}
+
+.dock-item:hover .dock-icon--violet svg {
+  animation: iconMegaphoneTilt 0.58s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  transform-origin: 35% 60%;
+}
+
+.dock-item:hover .dock-icon--pink svg {
+  animation: iconProfilePop 0.52s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes iconGridPop {
+  0%   { transform: scale(1) rotate(0deg); }
+  45%  { transform: scale(1.16) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes iconBagSwing {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-12deg); }
+  55%  { transform: rotate(10deg); }
+  80%  { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes iconMegaphoneTilt {
+  0%   { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(-14deg) scale(1.1); }
+  55%  { transform: rotate(7deg) scale(1.08); }
+  80%  { transform: rotate(-6deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes iconProfilePop {
+  0%   { transform: scale(1) translateY(0); }
+  45%  { transform: scale(1.18) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
 }
 
 .dock-label {
@@ -1341,6 +1390,12 @@ button {
    RESPONSIVE : TABLETTE & MOBILE
    ========================================================================== */
 @media (max-width: 1100px) {
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+  }
+
   .split-portal {
     grid-template-columns: minmax(0, 1fr);
     height: auto;
@@ -1369,10 +1424,14 @@ button {
 }
 
 @media (max-width: 720px) {
-  html,
-  body {
+  html {
     overflow-x: clip;
+  }
+
+  body {
     max-width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .split-portal,
@@ -1380,7 +1439,7 @@ button {
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    overflow-x: clip;
+    overflow: visible;
   }
 
   .mobile-topbar {
