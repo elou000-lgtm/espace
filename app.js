@@ -424,7 +424,10 @@
       requestAnimationFrame(positionStep);
     }
 
+    const isMobileViewport = () => window.matchMedia('(max-width: 900px)').matches;
+
     function openTour(startAt = 0) {
+      if (isMobileViewport()) return;
       stepIndex = startAt;
       isOpen = true;
       obRoot.hidden = false;
@@ -475,7 +478,12 @@
     }
 
     window.addEventListener('resize', () => {
-      if (isOpen) positionStep();
+      if (!isOpen) return;
+      if (isMobileViewport()) {
+        closeTour(false);
+      } else {
+        positionStep();
+      }
     });
 
     document.addEventListener('keydown', (e) => {
@@ -489,8 +497,10 @@
       }
     });
 
-    // Lancement automatique de la visite guidée à l'arrivée sur le portail
-    setTimeout(() => openTour(0), 1100);
+    // Lancement automatique de la visite guidée uniquement sur desktop
+    if (!isMobileViewport()) {
+      setTimeout(() => openTour(0), 1100);
+    }
   }
 
   /* ------------------------------------------------------------------------

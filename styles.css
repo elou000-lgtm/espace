@@ -1606,6 +1606,14 @@ button {
   text-underline-offset: 3px;
 }
 
+@media (max-width: 900px) {
+  .legal-replay-btn,
+  .legal-replay-btn + .legal-sep,
+  .ob-root {
+    display: none !important;
+  }
+}
+
 .ob-root {
   position: fixed;
   inset: 0;
