@@ -217,8 +217,6 @@
   const obSpotlight = document.getElementById('obSpotlight');
   const obArrowGlow = document.getElementById('obArrowGlow');
   const obArrowPath = document.getElementById('obArrowPath');
-  const obTargetDot = document.getElementById('obTargetDot');
-  const obTargetPing = document.getElementById('obTargetPing');
   const obCard = document.getElementById('obCard');
   const obProgressFill = document.getElementById('obProgressFill');
   const obBody = document.getElementById('obBody');
@@ -405,14 +403,6 @@
       const pathD = `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`;
       obArrowPath.setAttribute('d', pathD);
       if (obArrowGlow) obArrowGlow.setAttribute('d', pathD);
-      if (obTargetDot) {
-        obTargetDot.setAttribute('cx', x2);
-        obTargetDot.setAttribute('cy', y2);
-      }
-      if (obTargetPing) {
-        obTargetPing.setAttribute('cx', x2);
-        obTargetPing.setAttribute('cy', y2);
-      }
     }
 
     function renderStep() {
