@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <!-- Barre supérieure mobile avec logo + menu burger (masquée sur desktop) -->
@@ -58,20 +58,6 @@
         </button>
 
         <div class="mobile-store-picker" id="mobileStorePicker" hidden>
-          <div class="mobile-store-search-wrap">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input
-              type="search"
-              id="mobileStoreSearch"
-              class="mobile-store-search"
-              placeholder="Rechercher un magasin ou n°…"
-              autocomplete="off"
-              aria-label="Rechercher un magasin"
-            />
-          </div>
-
           <div class="mobile-store-list" id="mobileStoreList" role="listbox" aria-label="Changer de magasin">
             <button type="button" class="mobile-store-opt is-selected" role="option" aria-selected="true" data-code="0147636969" data-name="WAGRAM CONTACT LUZ">
               <span>WAGRAM CONTACT LUZ</span>
@@ -86,7 +72,6 @@
               <span class="mobile-store-code">0145482210</span>
             </button>
           </div>
-          <p class="mobile-store-empty" id="mobileStoreEmpty" hidden>Aucun magasin trouvé.</p>
         </div>
       </section>
 
@@ -666,6 +651,6 @@
     </button>
   </div>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

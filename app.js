@@ -552,8 +552,6 @@
   const mobileAccountName = document.getElementById('mobileAccountName');
   const mobileStoreToggle = document.getElementById('mobileStoreToggle');
   const mobileStorePicker = document.getElementById('mobileStorePicker');
-  const mobileStoreSearch = document.getElementById('mobileStoreSearch');
-  const mobileStoreEmpty = document.getElementById('mobileStoreEmpty');
   const mobileLogoutBtn = document.getElementById('mobileLogoutBtn');
 
   if (mobileMenuBtn && mobileDrawer) {
@@ -561,13 +559,6 @@
       if (!mobileStorePicker || !mobileStoreToggle) return;
       mobileStorePicker.hidden = !open;
       mobileStoreToggle.setAttribute('aria-expanded', String(open));
-      if (!open && mobileStoreSearch) {
-        mobileStoreSearch.value = '';
-        mobileDrawer.querySelectorAll('.mobile-store-opt').forEach((o) => {
-          o.hidden = false;
-        });
-        if (mobileStoreEmpty) mobileStoreEmpty.hidden = true;
-      }
     }
 
     function openMobileDrawer() {
@@ -596,25 +587,7 @@
 
     if (mobileStoreToggle && mobileStorePicker) {
       mobileStoreToggle.addEventListener('click', () => {
-        const opening = mobileStorePicker.hidden;
-        setMobileStorePicker(opening);
-        if (opening && mobileStoreSearch) {
-          setTimeout(() => mobileStoreSearch.focus(), 60);
-        }
-      });
-    }
-
-    if (mobileStoreSearch) {
-      mobileStoreSearch.addEventListener('input', () => {
-        const q = mobileStoreSearch.value.trim().toLowerCase();
-        let visibleCount = 0;
-        mobileDrawer.querySelectorAll('.mobile-store-opt').forEach((opt) => {
-          const hay = `${opt.dataset.name || ''} ${opt.dataset.code || ''}`.toLowerCase();
-          const match = !q || hay.includes(q);
-          opt.hidden = !match;
-          if (match) visibleCount += 1;
-        });
-        if (mobileStoreEmpty) mobileStoreEmpty.hidden = visibleCount > 0;
+        setMobileStorePicker(mobileStorePicker.hidden);
       });
     }
 

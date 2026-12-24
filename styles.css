@@ -1557,31 +1557,6 @@ button {
     display: none;
   }
 
-  .mobile-store-search-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    height: 36px;
-    padding: 0 11px;
-    border-radius: 11px;
-    background: #FFFFFF;
-    border: 1px solid rgba(15, 23, 42, 0.10);
-    color: var(--ink-muted);
-  }
-
-  .mobile-store-search {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    font-size: 12.5px;
-    color: var(--ink-black);
-  }
-
-  .mobile-store-search::placeholder {
-    color: var(--ink-muted);
-  }
-
   .mobile-store-list {
     display: flex;
     flex-direction: column;
@@ -1591,17 +1566,6 @@ button {
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     padding-right: 2px;
-  }
-
-  .mobile-store-empty {
-    font-size: 12px;
-    color: var(--ink-muted);
-    text-align: center;
-    padding: 8px 4px;
-  }
-
-  .mobile-store-empty[hidden] {
-    display: none;
   }
 
   .mobile-store-opt {
