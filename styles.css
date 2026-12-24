@@ -1771,6 +1771,10 @@ button {
     aspect-ratio: 3 / 4;
   }
 
+  .slider-controls {
+    display: none;
+  }
+
   .dashboard-column {
     padding: 18px 16px calc(92px + env(safe-area-inset-bottom, 0px));
     gap: 16px;
