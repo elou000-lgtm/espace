@@ -238,6 +238,14 @@
         desc: 'Retrouvez ici les lancements phares et offres partenaires Ophtalmic (ClearPlus, Movitra Milano) en plein écran.'
       },
       {
+        selector: '.slider-arrows',
+        placement: 'right',
+        pad: 10,
+        radius: 999,
+        title: 'Maîtrisez vos slides',
+        desc: 'Nouveau : naviguez librement d’une campagne à l’autre avec ces flèches, ou survolez l’affiche pour mettre le défilement en pause.'
+      },
+      {
         selector: '#dispatchWrap',
         placement: 'bottom',
         pad: 10,
@@ -338,31 +346,33 @@
 
       // Dessin de la flèche courbe SVG entre la carte et le bloc mis en avant
       let x1, y1, x2, y2, cx, cy;
+      const insetY = Math.min(40, sHeight / 2);
+      const insetX = Math.min(40, sWidth / 2);
       if (placement === 'right') {
         x1 = left - 6;
         y1 = top + ch * 0.5;
         x2 = sLeft + sWidth + 10;
-        y2 = Math.max(sTop + 40, Math.min(sTop + sHeight - 40, y1 - 14));
+        y2 = Math.max(sTop + insetY, Math.min(sTop + sHeight - insetY, y1 - 14));
         cx = (x1 + x2) / 2;
         cy = Math.min(y1, y2) - 18;
       } else if (placement === 'left') {
         x1 = left + cw + 6;
         y1 = top + ch * 0.5;
         x2 = sLeft - 10;
-        y2 = Math.max(sTop + 40, Math.min(sTop + sHeight - 40, y1 - 14));
+        y2 = Math.max(sTop + insetY, Math.min(sTop + sHeight - insetY, y1 - 14));
         cx = (x1 + x2) / 2;
         cy = Math.min(y1, y2) - 18;
       } else if (placement === 'top') {
         x1 = left + cw * 0.5;
         y1 = top + ch + 6;
-        x2 = Math.max(sLeft + 40, Math.min(sLeft + sWidth - 40, x1));
+        x2 = Math.max(sLeft + insetX, Math.min(sLeft + sWidth - insetX, x1));
         y2 = sTop - 10;
         cx = x1 + 22;
         cy = (y1 + y2) / 2;
       } else {
         x1 = left + cw * 0.5;
         y1 = top - 6;
-        x2 = Math.max(sLeft + 36, Math.min(sLeft + sWidth - 36, x1));
+        x2 = Math.max(sLeft + insetX, Math.min(sLeft + sWidth - insetX, x1));
         y2 = sTop + sHeight + 10;
         cx = x1 - 22;
         cy = (y1 + y2) / 2;
