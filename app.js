@@ -258,8 +258,8 @@
         placement: 'left',
         pad: 12,
         radius: 26,
-        title: 'Vos 4 univers de commande',
-        desc: 'Lentilles, Verres & CCSO, Montures et Instruments réunis dans une nouvelle galerie directe avec vos actions clés.'
+        title: 'Une nouvelle disposition plus claire',
+        desc: 'Lentilles et Verres sont désormais mis au premier plan de chaque côté, avec Montures et Instruments réunis au centre pour commander plus vite.'
       },
       {
         selector: '.floating-dock',
