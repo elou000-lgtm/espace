@@ -632,13 +632,36 @@
     });
 
     if (mobileLogoutBtn) {
+      const mobileLogoutLabel = document.getElementById('mobileLogoutLabel');
+      let mobileLogoutTimer = null;
+
+      function resetMobileLogout() {
+        mobileLogoutBtn.classList.remove('is-confirming');
+        mobileLogoutBtn.setAttribute('aria-label', 'Se déconnecter');
+        if (mobileLogoutLabel) mobileLogoutLabel.textContent = 'Se déconnecter';
+        if (mobileLogoutTimer) {
+          clearTimeout(mobileLogoutTimer);
+          mobileLogoutTimer = null;
+        }
+      }
+
       mobileLogoutBtn.addEventListener('click', () => {
+        if (!mobileLogoutBtn.classList.contains('is-confirming')) {
+          mobileLogoutBtn.classList.add('is-confirming');
+          mobileLogoutBtn.setAttribute('aria-label', 'Confirmer la déconnexion');
+          if (mobileLogoutLabel) mobileLogoutLabel.textContent = 'Confirmer la déconnexion ?';
+          mobileLogoutTimer = setTimeout(resetMobileLogout, 3500);
+          return;
+        }
+        resetMobileLogout();
         closeMobileDrawer();
-        showToast('Session déconnectée — redirection vers la connexion…');
         setTimeout(() => {
           window.location.href = 'login.html';
-        }, 600);
+        }, 320);
       });
+
+      if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', resetMobileLogout);
+      if (mobileDrawerBackdrop) mobileDrawerBackdrop.addEventListener('click', resetMobileLogout);
     }
   }
 
