@@ -211,11 +211,16 @@ button {
 }
 
 .session-brand-logo {
-  height: 28px;
+  height: 30px;
   width: auto;
   display: block;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+/* Affiche le logo uniquement lorsqu'aucune Info clients n'est active */
+.session-left:has(.dispatch-wrap:not([hidden])) .session-brand-logo {
+  display: none;
 }
 
 /* Fil éditorial sans boîte (1 notification déroulable) */
