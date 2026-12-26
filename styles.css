@@ -1097,75 +1097,31 @@ button {
 }
 
 @keyframes iconGridPop {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-
-  45% {
-    transform: scale(1.16) rotate(10deg);
-  }
-
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
+  0%   { transform: scale(1) rotate(0deg); }
+  45%  { transform: scale(1.16) rotate(10deg); }
+  100% { transform: scale(1) rotate(0deg); }
 }
 
 @keyframes iconBagSwing {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  25% {
-    transform: rotate(-12deg);
-  }
-
-  55% {
-    transform: rotate(10deg);
-  }
-
-  80% {
-    transform: rotate(-5deg);
-  }
-
-  100% {
-    transform: rotate(0deg);
-  }
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(-12deg); }
+  55%  { transform: rotate(10deg); }
+  80%  { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
 }
 
 @keyframes iconMegaphoneTilt {
-  0% {
-    transform: rotate(0deg) scale(1);
-  }
-
-  25% {
-    transform: rotate(-14deg) scale(1.1);
-  }
-
-  55% {
-    transform: rotate(7deg) scale(1.08);
-  }
-
-  80% {
-    transform: rotate(-6deg) scale(1.04);
-  }
-
-  100% {
-    transform: rotate(0deg) scale(1);
-  }
+  0%   { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(-14deg) scale(1.1); }
+  55%  { transform: rotate(7deg) scale(1.08); }
+  80%  { transform: rotate(-6deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
 }
 
 @keyframes iconProfilePop {
-  0% {
-    transform: scale(1) translateY(0);
-  }
-
-  45% {
-    transform: scale(1.18) translateY(-2px);
-  }
-
-  100% {
-    transform: scale(1) translateY(0);
-  }
+  0%   { transform: scale(1) translateY(0); }
+  45%  { transform: scale(1.18) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); }
 }
 
 .dock-label {
@@ -2407,21 +2363,18 @@ button {
 .ob-card {
   position: fixed;
   z-index: 204;
-  width: min(368px, calc(100vw - 32px));
-  padding: 23px 25px 21px;
-  border-radius: 28px;
+  width: min(364px, calc(100vw - 32px));
+  padding: 22px 24px 20px;
+  border-radius: 24px;
   overflow: hidden;
-  background:
-    linear-gradient(145deg, rgba(19, 34, 72, 0.38) 0%, rgba(11, 20, 44, 0.28) 55%, rgba(28, 48, 96, 0.34) 100%) padding-box,
-    linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.20) 35%, rgba(56, 189, 248, 0.55) 68%, rgba(255, 255, 255, 0.72) 100%) border-box;
-  border: 1.5px solid transparent;
-  backdrop-filter: blur(22px) saturate(210%);
-  -webkit-backdrop-filter: blur(22px) saturate(210%);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
-    inset 0 -1px 1px rgba(255, 255, 255, 0.20),
-    inset 18px 18px 42px -24px rgba(167, 139, 250, 0.38),
-    0 28px 64px -16px rgba(4, 9, 22, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 28px 64px -16px rgba(10, 15, 28, 0.46),
+    0 0 0 1px rgba(56, 189, 248, 0.14);
   transition:
     top 0.52s cubic-bezier(0.22, 1, 0.36, 1),
     left 0.52s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2429,39 +2382,21 @@ button {
     opacity 0.28s var(--ease-out);
 }
 
-/* Reflet spéculaire violet/cyan en haut à gauche + éclat bleu cristal sur le bord droit */
-.ob-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(160px 115px at 8% 6%, rgba(168, 85, 247, 0.34) 0%, rgba(56, 189, 248, 0.10) 48%, transparent 72%),
-    radial-gradient(64px 110px at 100% 54%, rgba(96, 165, 250, 0.52) 0%, rgba(56, 189, 248, 0.14) 45%, transparent 72%),
-    radial-gradient(140px 90px at 78% 92%, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ob-card > * {
-  position: relative;
-  z-index: 1;
-}
-
 .ob-progress-track {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 2.5px;
-  background: rgba(255, 255, 255, 0.12);
+  height: 3.5px;
+  background: rgba(15, 23, 42, 0.06);
 }
 
 .ob-progress-fill {
   height: 100%;
   width: 20%;
   border-radius: 0 999px 999px 0;
-  background: linear-gradient(90deg, #38BDF8 0%, #60A5FA 55%, #A78BFA 100%);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  background: linear-gradient(90deg, #24A9E1 0%, #165DFC 55%, #6D4AF6 100%);
+  box-shadow: 0 0 12px rgba(36, 169, 225, 0.65);
   transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2486,7 +2421,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 13px;
+  margin-bottom: 12px;
 }
 
 .ob-badge {
@@ -2495,11 +2430,11 @@ button {
   gap: 7px;
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.11em;
-  color: rgba(255, 255, 255, 0.92);
-  background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #1D4ED8;
+  background: linear-gradient(135deg, rgba(36, 169, 225, 0.12), rgba(109, 74, 246, 0.12));
+  border: 1px solid rgba(29, 78, 216, 0.16);
   padding: 5px 11px;
   border-radius: 999px;
 }
@@ -2508,8 +2443,8 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #38BDF8;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+  background: #24A9E1;
+  box-shadow: 0 0 0 3px rgba(36, 169, 225, 0.24);
 }
 
 .ob-close {
@@ -2518,28 +2453,28 @@ button {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--ink-muted);
   transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .ob-close:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
+  background: #F1F4F9;
+  color: var(--ink-black);
   transform: rotate(90deg);
 }
 
 .ob-title {
   font-size: 17.5px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.025em;
-  color: #FFFFFF;
+  color: var(--ink-black);
   margin-bottom: 7px;
 }
 
 .ob-desc {
   font-size: 13.5px;
-  line-height: 1.56;
-  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+  color: var(--ink-soft);
   margin-bottom: 20px;
 }
 
@@ -2561,19 +2496,19 @@ button {
   height: 7px;
   padding: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.16);
   cursor: pointer;
   transition: width 0.3s var(--ease-out), background-color 0.25s, transform 0.2s;
 }
 
 .ob-dot:hover {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(29, 78, 216, 0.45);
   transform: scale(1.15);
 }
 
 .ob-dot.is-active {
   width: 22px;
-  background: #FFFFFF;
+  background: linear-gradient(90deg, #24A9E1, #172554);
 }
 
 .ob-actions {
@@ -2585,15 +2520,15 @@ button {
 .ob-btn-ghost {
   font-size: 12.5px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--ink-soft);
   padding: 8px 11px;
   border-radius: 999px;
   transition: color 0.2s, background-color 0.2s;
 }
 
 .ob-btn-ghost:hover {
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.12);
+  color: var(--ink-black);
+  background: #F1F4F9;
 }
 
 .ob-btn-ghost[hidden] {
@@ -2608,33 +2543,34 @@ button {
   gap: 7px;
   padding: 9px 18px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  color: #0F172A;
+  background: linear-gradient(115deg, #101828 0%, #172554 55%, #232056 100%);
+  color: #FFFFFF;
   font-size: 12.5px;
-  font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 10px 24px -6px rgba(0, 0, 0, 0.35);
-  transition: transform 0.22s var(--ease-out), box-shadow 0.22s, background-color 0.2s;
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 22px -6px rgba(15, 23, 42, 0.48),
+    0 4px 12px -4px rgba(36, 169, 225, 0.25);
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s;
 }
 
 .ob-btn-primary::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 20%, rgba(56, 189, 248, 0.18) 50%, transparent 80%);
+  background: linear-gradient(105deg, transparent 20%, rgba(125, 211, 252, 0.22) 50%, transparent 80%);
   transform: translateX(-110%);
   transition: transform 0.6s var(--ease-out);
   pointer-events: none;
 }
 
 .ob-btn-primary:hover {
-  background: #FFFFFF;
   transform: translateY(-1.5px);
   box-shadow:
-    inset 0 1px 0 #FFFFFF,
-    0 14px 28px -6px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 14px 26px -6px rgba(15, 23, 42, 0.55),
+    0 6px 16px -4px rgba(36, 169, 225, 0.35);
 }
 
 .ob-btn-primary:hover::before {
