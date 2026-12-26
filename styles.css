@@ -2207,20 +2207,27 @@ button {
   animation: portalRiseIn 0.55s var(--ease-out) 0.42s backwards;
 }
 
-@keyframes dockSlideUp {
+@keyframes dockFlipIn {
   from {
     opacity: 0;
-    transform: translateY(64px) scale(0.97);
+    transform: perspective(1000px) rotateX(-72deg) translateY(24px) scale(0.96);
+  }
+
+  65% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(6deg) translateY(-2px) scale(1);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
   }
 }
 
 .floating-dock {
-  animation: dockSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.58s backwards;
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  animation: dockFlipIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.56s backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
