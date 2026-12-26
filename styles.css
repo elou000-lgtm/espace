@@ -1171,6 +1171,21 @@ button {
   color: var(--ink-muted);
 }
 
+.legal-brand-logo {
+  height: 15px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.52;
+  transition: opacity 0.2s, filter 0.2s;
+}
+
+.legal-brand-logo:hover {
+  filter: none;
+  opacity: 0.95;
+}
+
 /* ==========================================================================
    SLIDE-OVER DRAWER & TOAST
    ========================================================================== */

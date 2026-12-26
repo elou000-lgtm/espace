@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=42" />
+  <link rel="stylesheet" href="styles.css?v=43" />
 </head>
 <body>
   <!-- Logo monogramme + menu burger flottants en haut sur mobile (sans barre header) -->
@@ -198,19 +198,9 @@
     <main class="dashboard-column" id="main" aria-label="Tableau de bord de commandes">
       <h1 class="sr-only">Portail professionnel Ophtalmic — Commandes et services opticiens</h1>
 
-      <!-- Barre supérieure : Logo + Notification (gauche) + Compte (droite) -->
+      <!-- Barre supérieure : Notification unique (gauche) + Compte (droite) -->
       <header class="session-bar">
         <div class="session-left">
-          <img
-            src="assets/logo-e-mark.png"
-            alt="e-SPACE"
-            class="session-brand-logo"
-            width="26"
-            height="27"
-            loading="eager"
-            decoding="async"
-          />
-
           <!-- Fil éditorial sobre : 1 seule notification déroulable au clic -->
           <div class="dispatch-wrap" id="dispatchWrap">
           <button
@@ -499,6 +489,8 @@
 
       <!-- Pied de page légal discret -->
       <footer class="legal-footer" aria-label="Liens utiles et mentions légales">
+        <img src="assets/logo-espace.png" alt="e-SPACE by Ophtalmic" class="legal-brand-logo" width="66" height="16" loading="lazy" decoding="async" />
+        <span class="legal-sep" aria-hidden="true">-</span>
         <button type="button" class="legal-replay-btn" id="replayTourBtn">Visite guidée</button>
         <span class="legal-sep" aria-hidden="true">-</span>
         <a href="https://www.ophtalmic-espace.fr/EspaceClient/Support.html" target="_blank" rel="noopener noreferrer">Support</a>
