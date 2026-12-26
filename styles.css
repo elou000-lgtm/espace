@@ -2208,26 +2208,31 @@ button {
 }
 
 @keyframes dockFlipIn {
-  from {
+  0% {
     opacity: 0;
-    transform: perspective(1000px) rotateX(-72deg) translateY(24px) scale(0.96);
+    transform: perspective(900px) rotateX(-115deg) translateY(38px) scale(0.92);
   }
 
-  65% {
+  58% {
     opacity: 1;
-    transform: perspective(1000px) rotateX(6deg) translateY(-2px) scale(1);
+    transform: perspective(900px) rotateX(14deg) translateY(-4px) scale(1.01);
   }
 
-  to {
+  80% {
     opacity: 1;
-    transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1);
+    transform: perspective(900px) rotateX(-4deg) translateY(1px) scale(1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
   }
 }
 
 .floating-dock {
   transform-origin: center bottom;
   backface-visibility: hidden;
-  animation: dockFlipIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.56s backwards;
+  animation: dockFlipIn 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.52s backwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
