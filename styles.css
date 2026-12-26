@@ -205,13 +205,13 @@ button {
 .session-left {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 16px;
   min-width: 0;
   flex: 1 1 auto;
 }
 
 .session-brand-logo {
-  height: 30px;
+  height: 28px;
   width: auto;
   display: block;
   object-fit: contain;
