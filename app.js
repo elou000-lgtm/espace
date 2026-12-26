@@ -333,7 +333,7 @@
       const cardRect = obCard.getBoundingClientRect();
       const cw = cardRect.width || 352;
       const ch = cardRect.height || 190;
-      const gap = 46;
+      const gap = 82;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const margin = 18;
