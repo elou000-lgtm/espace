@@ -2232,22 +2232,6 @@ button {
   }
 }
 
-@keyframes dockSheenSweep {
-  0% {
-    transform: translateX(-120%) skewX(-20deg);
-    opacity: 0;
-  }
-
-  20% {
-    opacity: 1;
-  }
-
-  100% {
-    transform: translateX(220%) skewX(-20deg);
-    opacity: 0;
-  }
-}
-
 @keyframes dockItemPop {
   from {
     opacity: 0;
@@ -2262,27 +2246,8 @@ button {
 
 .floating-dock {
   position: relative;
-  overflow: hidden;
   transform-origin: center center;
   animation: dockFlipIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.50s backwards;
-}
-
-.floating-dock::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.05) 20%,
-    rgba(125, 211, 252, 0.22) 50%,
-    rgba(255, 255, 255, 0.65) 62%,
-    transparent 100%
-  );
-  pointer-events: none;
-  opacity: 0;
-  animation: dockSheenSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.02s both;
 }
 
 .floating-dock .dock-item:nth-child(1) { animation: dockItemPop 0.52s var(--ease-out) 0.78s backwards; }
