@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=38" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body>
   <!-- Logo monogramme + menu burger flottants en haut sur mobile (sans barre header) -->
@@ -198,10 +198,21 @@
     <main class="dashboard-column" id="main" aria-label="Tableau de bord de commandes">
       <h1 class="sr-only">Portail professionnel Ophtalmic — Commandes et services opticiens</h1>
 
-      <!-- Barre supérieure : Notification unique (gauche) + Capsule compte (droite) -->
+      <!-- Barre supérieure : Logo + Notification (gauche) + Compte (droite) -->
       <header class="session-bar">
-        <!-- Fil éditorial sobre : 1 seule notification déroulable au clic -->
-        <div class="dispatch-wrap" id="dispatchWrap">
+        <div class="session-left">
+          <img
+            src="assets/logo-espace.png"
+            alt="e-SPACE by Ophtalmic"
+            class="session-brand-logo"
+            width="126"
+            height="30"
+            loading="eager"
+            decoding="async"
+          />
+
+          <!-- Fil éditorial sobre : 1 seule notification déroulable au clic -->
+          <div class="dispatch-wrap" id="dispatchWrap">
           <button
             type="button"
             class="dispatch-trigger"
@@ -234,6 +245,7 @@
               L'ensemble de nos équipes logistiques reste mobilisé pour les fêtes : toute commande de lentilles, verres ou montures validée avant 16h00 le mardi 24 décembre sera expédiée le jour même. Les livraisons reprendront normalement dès le jeudi 26 décembre au matin. Notre service client opticiens demeure joignable au 01&nbsp;49&nbsp;90&nbsp;36&nbsp;00 pour tout suivi urgent.
             </p>
           </div>
+        </div>
         </div>
 
         <!-- Identité magasin éditoriale (sans pilule lourde, menu custom au clic) -->

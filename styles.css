@@ -188,7 +188,7 @@ button {
   min-height: 0;
 }
 
-/* Barre supérieure : Notification (gauche) + Capsule compte (droite) */
+/* Barre supérieure : Logo + Notification (gauche) + Capsule compte (droite) */
 .session-bar {
   position: relative;
   z-index: 30;
@@ -199,6 +199,22 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  flex-shrink: 0;
+}
+
+.session-left {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.session-brand-logo {
+  height: 30px;
+  width: auto;
+  display: block;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
@@ -1972,9 +1988,15 @@ button {
     gap: 16px;
   }
 
-  /* Sur mobile, infos client sont dans le menu burger */
-  .session-controls {
+  /* Sur mobile, infos client sont dans le menu burger et le monogramme est sur le slide */
+  .session-controls,
+  .session-brand-logo {
     display: none;
+  }
+
+  .session-left {
+    width: 100%;
+    gap: 0;
   }
 
   .session-bar {
