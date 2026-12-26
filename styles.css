@@ -2210,30 +2210,85 @@ button {
 @keyframes dockFlipIn {
   0% {
     opacity: 0;
-    transform: perspective(900px) rotateX(-115deg) translateY(38px) scale(0.92);
+    transform: perspective(680px) rotateX(-88deg) translateY(28px) scale(0.94);
+    box-shadow: 0 28px 50px -16px rgba(15, 23, 42, 0.24);
   }
 
-  58% {
+  52% {
     opacity: 1;
-    transform: perspective(900px) rotateX(14deg) translateY(-4px) scale(1.01);
+    transform: perspective(680px) rotateX(11deg) translateY(-3px) scale(1.01);
+    box-shadow: 0 22px 46px -14px rgba(15, 23, 42, 0.18);
   }
 
-  80% {
+  76% {
     opacity: 1;
-    transform: perspective(900px) rotateX(-4deg) translateY(1px) scale(1);
+    transform: perspective(680px) rotateX(-3.5deg) translateY(1px) scale(1);
   }
 
   100% {
     opacity: 1;
-    transform: perspective(900px) rotateX(0deg) translateY(0) scale(1);
+    transform: perspective(680px) rotateX(0deg) translateY(0) scale(1);
+    box-shadow: var(--shadow-dock);
+  }
+}
+
+@keyframes dockSheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes dockItemPop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
 .floating-dock {
-  transform-origin: center bottom;
-  backface-visibility: hidden;
-  animation: dockFlipIn 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.52s backwards;
+  position: relative;
+  overflow: hidden;
+  transform-origin: center center;
+  animation: dockFlipIn 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.50s backwards;
 }
+
+.floating-dock::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(125, 211, 252, 0.22) 50%,
+    rgba(255, 255, 255, 0.65) 62%,
+    transparent 100%
+  );
+  pointer-events: none;
+  opacity: 0;
+  animation: dockSheenSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.02s both;
+}
+
+.floating-dock .dock-item:nth-child(1) { animation: dockItemPop 0.52s var(--ease-out) 0.78s backwards; }
+.floating-dock .dock-item:nth-child(2) { animation: dockItemPop 0.52s var(--ease-out) 0.85s backwards; }
+.floating-dock .dock-item:nth-child(3) { animation: dockItemPop 0.52s var(--ease-out) 0.92s backwards; }
+.floating-dock .dock-item:nth-child(4) { animation: dockItemPop 0.52s var(--ease-out) 0.99s backwards; }
 
 @media (prefers-reduced-motion: reduce) {
 
