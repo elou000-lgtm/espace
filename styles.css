@@ -2365,16 +2365,16 @@ button {
   z-index: 204;
   width: min(364px, calc(100vw - 32px));
   padding: 22px 24px 20px;
-  border-radius: 24px;
+  border-radius: 26px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(155deg, rgba(22, 30, 48, 0.62) 0%, rgba(13, 19, 34, 0.50) 100%);
+  backdrop-filter: blur(32px) saturate(185%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 28px 64px -16px rgba(10, 15, 28, 0.46),
-    0 0 0 1px rgba(56, 189, 248, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 28px 64px -16px rgba(0, 0, 0, 0.55);
   transition:
     top 0.52s cubic-bezier(0.22, 1, 0.36, 1),
     left 0.52s cubic-bezier(0.22, 1, 0.36, 1),
@@ -2387,16 +2387,16 @@ button {
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
-  background: rgba(15, 23, 42, 0.06);
+  height: 2.5px;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .ob-progress-fill {
   height: 100%;
   width: 20%;
   border-radius: 0 999px 999px 0;
-  background: linear-gradient(90deg, #24A9E1 0%, #165DFC 55%, #6D4AF6 100%);
-  box-shadow: 0 0 12px rgba(36, 169, 225, 0.65);
+  background: linear-gradient(90deg, #38BDF8 0%, #60A5FA 55%, #A78BFA 100%);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
   transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -2421,7 +2421,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 13px;
 }
 
 .ob-badge {
@@ -2430,11 +2430,11 @@ button {
   gap: 7px;
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: #1D4ED8;
-  background: linear-gradient(135deg, rgba(36, 169, 225, 0.12), rgba(109, 74, 246, 0.12));
-  border: 1px solid rgba(29, 78, 216, 0.16);
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   padding: 5px 11px;
   border-radius: 999px;
 }
@@ -2443,8 +2443,8 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #24A9E1;
-  box-shadow: 0 0 0 3px rgba(36, 169, 225, 0.24);
+  background: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
 }
 
 .ob-close {
@@ -2453,28 +2453,28 @@ button {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: var(--ink-muted);
+  color: rgba(255, 255, 255, 0.65);
   transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .ob-close:hover {
-  background: #F1F4F9;
-  color: var(--ink-black);
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
   transform: rotate(90deg);
 }
 
 .ob-title {
   font-size: 17.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--ink-black);
+  color: #FFFFFF;
   margin-bottom: 7px;
 }
 
 .ob-desc {
   font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-soft);
+  line-height: 1.56;
+  color: rgba(255, 255, 255, 0.78);
   margin-bottom: 20px;
 }
 
@@ -2496,19 +2496,19 @@ button {
   height: 7px;
   padding: 0;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.28);
   cursor: pointer;
   transition: width 0.3s var(--ease-out), background-color 0.25s, transform 0.2s;
 }
 
 .ob-dot:hover {
-  background: rgba(29, 78, 216, 0.45);
+  background: rgba(255, 255, 255, 0.6);
   transform: scale(1.15);
 }
 
 .ob-dot.is-active {
   width: 22px;
-  background: linear-gradient(90deg, #24A9E1, #172554);
+  background: #FFFFFF;
 }
 
 .ob-actions {
@@ -2520,15 +2520,15 @@ button {
 .ob-btn-ghost {
   font-size: 12.5px;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: rgba(255, 255, 255, 0.72);
   padding: 8px 11px;
   border-radius: 999px;
   transition: color 0.2s, background-color 0.2s;
 }
 
 .ob-btn-ghost:hover {
-  color: var(--ink-black);
-  background: #F1F4F9;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .ob-btn-ghost[hidden] {
@@ -2543,34 +2543,33 @@ button {
   gap: 7px;
   padding: 9px 18px;
   border-radius: 999px;
-  background: linear-gradient(115deg, #101828 0%, #172554 55%, #232056 100%);
-  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0F172A;
   font-size: 12.5px;
-  font-weight: 600;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 10px 22px -6px rgba(15, 23, 42, 0.48),
-    0 4px 12px -4px rgba(36, 169, 225, 0.25);
-  transition: transform 0.22s var(--ease-out), box-shadow 0.22s;
+    inset 0 1px 0 #FFFFFF,
+    0 10px 24px -6px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s var(--ease-out), box-shadow 0.22s, background-color 0.2s;
 }
 
 .ob-btn-primary::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 20%, rgba(125, 211, 252, 0.22) 50%, transparent 80%);
+  background: linear-gradient(105deg, transparent 20%, rgba(56, 189, 248, 0.18) 50%, transparent 80%);
   transform: translateX(-110%);
   transition: transform 0.6s var(--ease-out);
   pointer-events: none;
 }
 
 .ob-btn-primary:hover {
+  background: #FFFFFF;
   transform: translateY(-1.5px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 14px 26px -6px rgba(15, 23, 42, 0.55),
-    0 6px 16px -4px rgba(36, 169, 225, 0.35);
+    inset 0 1px 0 #FFFFFF,
+    0 14px 28px -6px rgba(0, 0, 0, 0.45);
 }
 
 .ob-btn-primary:hover::before {
