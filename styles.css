@@ -1036,6 +1036,8 @@ button {
   gap: clamp(8px, 0.9vw, 12px);
   padding: 7px clamp(10px, 1.1vw, 16px);
   border-radius: 999px;
+  text-decoration: none;
+  color: inherit;
   transition: background-color 0.2s var(--ease-out);
 }
 
