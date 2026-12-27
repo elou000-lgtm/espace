@@ -799,10 +799,12 @@ button {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(94deg,
-      rgba(12, 12, 14, 0.78) 0%,
-      rgba(12, 12, 14, 0.34) 30%,
-      rgba(12, 12, 14, 0.0) 52%);
+    radial-gradient(240px 190px at 10% 10%, rgba(216, 164, 107, 0.20) 0%, transparent 72%),
+    radial-gradient(260px 180px at 22% 96%, rgba(164, 118, 76, 0.16) 0%, transparent 72%),
+    linear-gradient(96deg,
+      rgba(16, 14, 13, 0.84) 0%,
+      rgba(22, 18, 16, 0.42) 32%,
+      rgba(16, 14, 13, 0.0) 54%);
 }
 
 .card-bg-scrim--light {
