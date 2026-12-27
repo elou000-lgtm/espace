@@ -627,10 +627,6 @@
       item.addEventListener('click', () => {
         const label = item.querySelector('.mobile-nav-label')?.textContent?.trim();
         closeMobileDrawer();
-        if (label === 'ESPACE PRO') {
-          window.location.href = 'espace-pro.html';
-          return;
-        }
         if (label) showToast(`Ouverture de ${label}…`);
       });
     });
@@ -702,10 +698,6 @@
       item.addEventListener('click', () => {
         const label = item.querySelector('.mobile-fab-label')?.textContent?.trim();
         toggleMobileFab(false);
-        if (label === 'ESPACE PRO') {
-          window.location.href = 'espace-pro.html';
-          return;
-        }
         if (label) showToast(`Ouverture de ${label}…`);
       });
     });
