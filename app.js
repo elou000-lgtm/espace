@@ -496,8 +496,8 @@
       }
     });
 
-    // Lancement manuel via « Visite guidée » en bas de page (ou via ?tour=1)
-    if (!isMobileViewport() && new URLSearchParams(window.location.search).get('tour') === '1') {
+    // Lancement automatique de la visite guidée uniquement sur desktop
+    if (!isMobileViewport()) {
       setTimeout(() => openTour(0), 1100);
     }
   }
