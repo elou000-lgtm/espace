@@ -1221,11 +1221,6 @@ button {
   display: block;
   object-fit: contain;
   opacity: 0.52;
-  transition: opacity 0.2s;
-}
-
-.legal-ophtalmic-logo:hover {
-  opacity: 0.88;
 }
 
 /* ==========================================================================
