@@ -1046,55 +1046,43 @@ button {
 }
 
 .dock-icon {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #F4F6FA;
-  border: 1px solid rgba(15, 23, 42, 0.065);
+  background: transparent;
+  border: none;
   flex-shrink: 0;
-  transition: transform 0.26s var(--ease-out), background-color 0.22s, border-color 0.22s;
+  transition: transform 0.24s var(--ease-out), filter 0.22s;
 }
 
-.dock-icon--cyan {
-  color: #0369A1;
-}
-
-.dock-icon--cobalt {
-  color: #1D4ED8;
-}
-
-.dock-icon--violet {
-  color: #6D28D9;
-}
-
-.dock-icon--pink {
-  color: #B03070;
+.dock-icon-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  border-radius: 50%;
 }
 
 .dock-item:hover .dock-icon {
   transform: translateY(-2px);
-  background: #FFFFFF;
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.14);
+  filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.14));
 }
 
-.dock-item:hover .dock-icon--cyan svg {
+.dock-item:hover .dock-icon--cyan .dock-icon-img {
   animation: iconGridPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.dock-item:hover .dock-icon--cobalt svg {
+.dock-item:hover .dock-icon--cobalt .dock-icon-img {
   animation: iconBagSwing 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-  transform-origin: top center;
 }
 
-.dock-item:hover .dock-icon--violet svg {
+.dock-item:hover .dock-icon--violet .dock-icon-img {
   animation: iconMegaphoneTilt 0.54s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-  transform-origin: 35% 60%;
 }
 
-.dock-item:hover .dock-icon--pink svg {
+.dock-item:hover .dock-icon--pink .dock-icon-img {
   animation: iconProfilePop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
