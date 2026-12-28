@@ -1215,6 +1215,19 @@ button {
   color: var(--ink-muted);
 }
 
+.legal-ophtalmic-logo {
+  height: 15px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  opacity: 0.52;
+  transition: opacity 0.2s;
+}
+
+.legal-ophtalmic-logo:hover {
+  opacity: 0.88;
+}
+
 /* ==========================================================================
    SLIDE-OVER DRAWER & TOAST
    ========================================================================== */
