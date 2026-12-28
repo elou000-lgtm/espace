@@ -259,33 +259,38 @@ button {
 
 .dispatch-pulse {
   position: relative;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--accent-magenta);
-  box-shadow: 0 0 0 3px rgba(176, 48, 112, 0.14);
+  box-shadow: 0 0 0 3.5px rgba(176, 48, 112, 0.22);
   flex-shrink: 0;
 }
 
+.dispatch-pulse::before,
 .dispatch-pulse::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: var(--accent-magenta);
-  animation: dispatchPulsePing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  animation: dispatchPulsePing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
   pointer-events: none;
+}
+
+.dispatch-pulse::before {
+  animation-delay: 0.65s;
 }
 
 @keyframes dispatchPulsePing {
   0% {
     transform: scale(1);
-    opacity: 0.65;
+    opacity: 0.85;
   }
 
-  70%,
+  75%,
   100% {
-    transform: scale(3.1);
+    transform: scale(3.8);
     opacity: 0;
   }
 }
@@ -293,9 +298,9 @@ button {
 .dispatch-kicker {
   font-family: var(--font-mono);
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  color: var(--ink-muted);
+  color: #9E2662;
   text-transform: uppercase;
 }
 
@@ -307,9 +312,9 @@ button {
 }
 
 .dispatch-headline {
-  font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 13.75px;
+  font-weight: 700;
+  letter-spacing: -0.012em;
   color: var(--ink-black);
   white-space: nowrap;
   overflow: hidden;
@@ -2255,6 +2260,7 @@ button {
   .order-card--instruments,
   .floating-dock,
   .legal-footer,
+  .dispatch-pulse::before,
   .dispatch-pulse::after {
     animation: none !important;
   }
