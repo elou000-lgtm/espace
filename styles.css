@@ -253,7 +253,7 @@ button {
 .dispatch-meta {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 12px;
   line-height: 1.2;
 }
 
