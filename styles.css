@@ -611,18 +611,18 @@ button {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.75fr) minmax(0, 1.12fr);
-  grid-template-rows: repeat(2, minmax(225px, 1fr));
-  gap: 18px;
+  grid-template-rows: minmax(190px, 1fr) minmax(190px, 1fr) auto;
+  gap: 16px;
   width: 100%;
   max-width: 960px;
-  max-height: 580px;
+  max-height: 590px;
   margin-inline: auto;
   min-height: 0;
 }
 
 .order-card--lentilles {
   grid-column: 1;
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
 }
 
 .order-card--instruments {
@@ -635,9 +635,42 @@ button {
   grid-row: 2;
 }
 
+.order-card--accessoires {
+  grid-column: 2;
+  grid-row: 3;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 22px;
+  min-height: 78px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F4FAF9 100%);
+  --card-accent: #0D9488;
+  --btn-primary-bg: #E6F7F5;
+  --btn-primary-bg-hover: #D5F1EE;
+  --btn-primary-border: rgba(13, 148, 136, 0.24);
+  --btn-primary-border-hover: rgba(13, 148, 136, 0.40);
+  --btn-primary-ink: #0F766E;
+}
+
+.order-card--accessoires .card-copy--compact {
+  max-width: none;
+  gap: 3px;
+}
+
+.order-card--accessoires .card-title--compact {
+  font-size: clamp(15.5px, 1.2vw, 18px);
+}
+
+.order-card--accessoires .card-actions--compact {
+  margin-top: 0;
+  padding-top: 0;
+  flex-shrink: 0;
+}
+
 .order-card--verres {
   grid-column: 3;
-  grid-row: 1 / span 2;
+  grid-row: 1 / span 3;
 }
 
 /* Cadrage optimal des photos dans les 2 cartes verticales & les 2 centrales */
@@ -1449,6 +1482,10 @@ button {
   .order-card {
     min-height: 225px;
   }
+
+  .order-card--accessoires {
+    min-height: 78px;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2036,6 +2073,15 @@ button {
     padding: 20px 18px 18px;
   }
 
+  .order-card.order-card--accessoires {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 82px;
+    padding: 16px 18px;
+  }
+
   .order-card {
     width: 100%;
     min-width: 0;
@@ -2196,6 +2242,10 @@ button {
 
 .order-card--instruments {
   animation: portalCardIn 0.68s var(--ease-out) 0.33s backwards;
+}
+
+.order-card--accessoires {
+  animation: portalCardIn 0.68s var(--ease-out) 0.38s backwards;
 }
 
 .legal-footer {
